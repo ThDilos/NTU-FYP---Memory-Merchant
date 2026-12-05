@@ -26,6 +26,9 @@ public class TutorialMemoryCompletionController : MonoBehaviour
     [SerializeField] private string shopScene = "Marcus_TutorialEnvironment";
     private readonly TutorialCompletionSequence sequence = new TutorialCompletionSequence();
     private readonly GameplayInputPause inputLock = new GameplayInputPause();
+    private CanvasGroup farewellPhotograph;
+    private RawImage familyPrint;
+    private Coroutine photographFade;
     private bool lockHeld;
     private bool previousUIBlock;
     private bool openingDialogue;
@@ -182,16 +185,22 @@ public class TutorialMemoryCompletionController : MonoBehaviour
     }
     private void OnEnable()
     {
-        dialogueRunner.AddCommandHandler("memory_complete", (Action)RequestMemoryComplete);
+        dialogueRunner.AddCommandHandler("familyPhotoShow", (Action)ShowFamilyPhotograph);
+        dialogueRunner.AddCommandHandler("familyPhotoFarewell", (Action)FadeFamilyPhotograph);
+        dialogueRunner.AddCommandHandler("memory_complete", (Func<IEnumerator>)RequestMemoryComplete);
         dialogueRunner.onDialogueComplete.AddListener(OnMotherDialogueFinished);
     }
     private void OnDisable()
     {
         if (dialogueRunner != null)
         {
+            dialogueRunner.RemoveCommandHandler("familyPhotoShow");
+            dialogueRunner.RemoveCommandHandler("familyPhotoFarewell");
             dialogueRunner.RemoveCommandHandler("memory_complete");
             dialogueRunner.onDialogueComplete.RemoveListener(OnMotherDialogueFinished);
         }
+        ClearFamilyPhotograph();
+        sequence.AbortDialogue();
         CancelGuidance();
         ReleaseGameplay();
     }
@@ -228,12 +237,103 @@ public class TutorialMemoryCompletionController : MonoBehaviour
         catch (Exception exception)
         {
             Debug.LogException(exception, this);
+            ClearFamilyPhotograph();
             sequence.AbortDialogue(); ReleaseGameplay();
         }
     }
-    private void RequestMemoryComplete() => sequence.RequestCompletion();
+    private void ShowFamilyPhotograph()
+    {
+        ClearFamilyPhotograph();
+        var texture = Resources.Load<Texture2D>("Prologue/FamilyPhotographCloseup");
+        if (texture == null)
+        {
+            Debug.LogError("The study farewell photograph is missing.", this);
+            return;
+        }
+
+        // This canvas sits between the study and Yarn's captions, choices and History.
+        var root = new GameObject("FarewellPhotograph", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+        var rect = (RectTransform)root.transform;
+        rect.SetParent(dialogueBlocker.transform.parent, false);
+        rect.SetSiblingIndex(dialogueBlocker.transform.GetSiblingIndex() + 1);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        var backdrop = root.GetComponent<Image>();
+        backdrop.color = new Color32(46, 33, 30, 187);
+        backdrop.raycastTarget = false;
+        farewellPhotograph = root.GetComponent<CanvasGroup>();
+        farewellPhotograph.blocksRaycasts = false;
+        farewellPhotograph.interactable = false;
+        farewellPhotograph.alpha = 0f;
+
+        familyPrint = new GameObject("FamilyPhotograph", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+        familyPrint.rectTransform.SetParent(rect, false);
+        familyPrint.rectTransform.anchorMin = familyPrint.rectTransform.anchorMax = new Vector2(.5f, .58f);
+        familyPrint.texture = texture;
+        familyPrint.raycastTarget = false;
+        FitFamilyPhotograph();
+        photographFade = StartCoroutine(BlendPhotograph(1f, .48f));
+    }
+
+    private void LateUpdate()
+    {
+        if (familyPrint != null) FitFamilyPhotograph();
+    }
+
+    private void FitFamilyPhotograph()
+    {
+        Canvas canvas = familyPrint.canvas;
+        if (canvas == null) return;
+        Rect window = canvas.pixelRect;
+        Texture texture = familyPrint.texture;
+        float multiple = Mathf.Floor(Mathf.Min(window.height * .52f / texture.height, window.width * .64f / texture.width));
+        Vector2 size = new Vector2(texture.width, texture.height) * (Mathf.Max(1f, multiple) / canvas.scaleFactor);
+        if (familyPrint.rectTransform.sizeDelta != size) familyPrint.rectTransform.sizeDelta = size;
+    }
+
+    private void FadeFamilyPhotograph()
+    {
+        if (farewellPhotograph == null) return;
+        if (photographFade != null) StopCoroutine(photographFade);
+        photographFade = StartCoroutine(BlendPhotograph(0f, 1.65f));
+    }
+
+    private IEnumerator BlendPhotograph(float target, float duration)
+    {
+        float start = farewellPhotograph.alpha;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            yield return null;
+            elapsed += Time.deltaTime;
+            farewellPhotograph.alpha = Mathf.SmoothStep(start, target, elapsed / duration);
+        }
+        photographFade = null;
+    }
+
+    private IEnumerator RequestMemoryComplete()
+    {
+        // A fast Continue on Father's last line still lets the photograph finish fading.
+        while (photographFade != null) yield return null;
+        if (isActiveAndEnabled) sequence.RequestCompletion();
+    }
+
+    private void ClearFamilyPhotograph()
+    {
+        if (photographFade != null) StopCoroutine(photographFade);
+        photographFade = null;
+        if (farewellPhotograph != null)
+        {
+            farewellPhotograph.gameObject.SetActive(false);
+            Destroy(farewellPhotograph.gameObject);
+        }
+        familyPrint = null;
+        farewellPhotograph = null;
+    }
     private void OnMotherDialogueFinished()
     {
+        ClearFamilyPhotograph();
         if (guidanceDialogue) return;
         if (openingDialogue)
         {

@@ -17,6 +17,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
     {
         public PrologueLayer definition;
         public RawImage image;
+        public RawImage mouth;
         public Vector2 home;
         public PrologueCharacterState state;
         public float stateElapsed;
@@ -78,6 +79,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
     private bool optionsRunning;
     private int stageOpenedFrame;
     private LinePresenter caption;
+    private string speakingCharacter;
     private readonly List<RectState> headerControls = new List<RectState>();
 
     public bool IsPlaying { get; private set; }
@@ -94,6 +96,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
         runner.AddCommandHandler("prologueShot", new Func<string, IEnumerator>(ShowShot));
         runner.AddCommandHandler("prologueAct", new Func<string, IEnumerator>(PlayAction));
         runner.AddCommandHandler("prologuePose", new Action<string, string>(SetCharacterPose));
+        runner.AddCommandHandler("prologuePlayPose", new Func<string, string, IEnumerator>(PlayCharacterPose));
         runner.AddCommandHandler("prologueGesture", new Func<string, string, IEnumerator>(PlayCharacterGesture));
         runner.AddCommandHandler("prologueEnd", new Action(EndPrologue));
         runner.onDialogueComplete.AddListener(EndPrologue);
@@ -118,6 +121,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
     public override YarnTask RunLineAsync(LocalizedLine line, LineCancellationToken token)
     {
         lineReady = true;
+        speakingCharacter = line.CharacterName;
         return optionsPresenter != null ? optionsPresenter.RunLineAsync(line, token) : YarnTask.CompletedTask;
     }
 
@@ -127,6 +131,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
         // A finite action may lead directly to choices. Choices are also a safe
         // command boundary for Skip; their cancellation task is drained below.
         lineReady = true;
+        speakingCharacter = null;
         optionsRunning = true;
         try { return await optionsPresenter.RunOptionsAsync(options, token); }
         finally { optionsRunning = false; }
@@ -208,7 +213,10 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
             }
             else if (definition.frameCount > 1 && definition.idleTexture == null)
                 image.uvRect = new Rect(0, 0, 1f / definition.frameCount, 1);
-            layers.Add(definition.name, new Layer { definition = definition, image = image, home = image.rectTransform.anchoredPosition });
+            var layer = new Layer { definition = definition, image = image, home = image.rectTransform.anchoredPosition };
+            if (id == "courtyard" || id == "conversation")
+                layer.mouth = CreateSpeakingMouth(definition.name, image.rectTransform);
+            layers.Add(definition.name, layer);
         }
         ambience = new PrologueAmbientEffects(shotRoot, shot.id, FindLayerImage);
         ambience.Sample(ambientElapsed);
@@ -248,10 +256,22 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
         state.time = 0f;
         motion.Play(id, PlayMode.StopAll);
         motion.Sample();
-        if (action.interactionCue) AudioManager.Instance?.PlayInteraction();
-        // This finite action blocks Yarn, but never replaces its player-paced lines.
-        while (IsPlaying && !skipping && actionElapsed < next.clip.length)
+        // Photo reaches peak flash at .04 s. UnlockShop turns the key at .55 s.
+        float cueTime = id == "photo" ? .04f : id == "unlock" ? .55f : 0f;
+        bool cuePending = next.interactionCue;
+        while (IsPlaying && !skipping)
         {
+            if (cuePending && actionElapsed >= cueTime)
+            {
+                switch (id)
+                {
+                    case "photo": AudioManager.Instance?.PlayCameraShutter(); break;
+                    case "unlock": AudioManager.Instance?.PlayKeyTurn(); break;
+                    default: AudioManager.Instance?.PlayInteraction(); break;
+                }
+                cuePending = false;
+            }
+            if (actionElapsed >= next.clip.length) break;
             yield return null;
             actionElapsed += Time.deltaTime;
         }
@@ -272,6 +292,10 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
         PositionHeaderControls();
         ambientElapsed += Time.deltaTime;
         if (skip != null) skip.interactable = !skipping && !DialogueHistory.AnyOpen && Time.frameCount > stageOpenedFrame + 1;
+        bool revealingSpeech = !skipping && lineReady && !IsAnimating && !optionsRunning &&
+            caption != null && caption.Typewriter is AdjustableDialogueTypewriter writer && !writer.IsFullyVisible &&
+            caption.canvasGroup != null && caption.canvasGroup.alpha > .01f && caption.lineText != null &&
+            caption.lineText.maxVisibleCharacters > 0 && caption.lineText.maxVisibleCharacters < caption.lineText.textInfo.characterCount;
         int index = 0;
         foreach (Layer layer in layers.Values)
         {
@@ -288,7 +312,8 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
                 }
                 else
                 {
-                    Texture2D frame = layer.state.FrameAt(layer.stateElapsed);
+                    Texture2D frame = layer.state.blink != null && layer.state.frames?.Length == 1 && IsBlinking(index)
+                        ? layer.state.blink : layer.state.FrameAt(layer.stateElapsed);
                     if (frame != null) layer.image.texture = frame;
                 }
             }
@@ -301,22 +326,49 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
                 layer.image.texture = resting ? definition.idleTexture : definition.texture;
                 layer.image.uvRect = resting ? new Rect(0, 0, 1, 1)
                     : new Rect(frame / (float)definition.frameCount, 0, 1f / definition.frameCount, 1);
-                if (walking && Time.deltaTime > 0f && step != lastFootstep)
+                // Each walk loop contains two footfalls.
+                int footstep = step * 2 / definition.frameCount;
+                if (walking && Time.deltaTime > 0f && footstep != lastFootstep)
                 {
                     AudioManager.Instance?.PlayFootstep();
-                    lastFootstep = step;
+                    lastFootstep = footstep;
                 }
             }
             else if (definition.blink != null)
+                layer.image.texture = IsBlinking(index) ? definition.blink : definition.texture;
+            if (layer.mouth != null && !DialogueHistory.AnyOpen)
             {
-                float phase = (ambientElapsed + index * 1.17f) % 4.1f;
-                layer.image.texture = phase > 3.93f ? definition.blink : definition.texture;
+                // The mouth patch also fits the two still reaction poses. Gestures have their own face drawings.
+                layer.mouth.enabled = revealingSpeech && definition.name == speakingCharacter && !layer.gesturing &&
+                    (layer.state == null || layer.state.id == "serious" || layer.state.id == "parents-reaction");
+                if (layer.mouth.enabled)
+                {
+                    int frame = (caption.lineText.maxVisibleCharacters / 3) % 2;
+                    layer.mouth.uvRect = new Rect(frame * .5f, 0, .5f, 1);
+                }
             }
             if (definition.sway)
                 layer.image.rectTransform.anchoredPosition = layer.home + new Vector2(Mathf.Round(Mathf.Sin(ambientElapsed * .75f)), 0);
             index++;
         }
     }
+
+    private static RawImage CreateSpeakingMouth(string character, RectTransform actor)
+    {
+        Vector2 position;
+        if (character == "Jade") position = new Vector2(34, 47);
+        else if (character == "Aunt") position = new Vector2(26, 45);
+        else return null;
+
+        Texture2D atlas = Resources.Load<Texture2D>("Prologue/" + character + "Mouth");
+        if (atlas == null) return null;
+        RawImage mouth = Picture("SpeakingMouth", actor, atlas, Color.white);
+        TopLeft(mouth.rectTransform, position, new Vector2(atlas.width / 2, atlas.height));
+        mouth.enabled = false;
+        return mouth;
+    }
+
+    private bool IsBlinking(int layerIndex) => (ambientElapsed + layerIndex * 1.17f) % 4.1f > 3.93f;
 
     // These optional commands do not advance dialogue or alter the story.
     // A named pose holds until another pose or shot is selected; idle restores
@@ -325,14 +377,44 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
     {
         if (!TryFindCharacter(character, out Layer layer)) return;
         bool idle = string.Equals(state, "idle", StringComparison.OrdinalIgnoreCase);
-        PrologueCharacterState next = idle ? null : characterStates != null ? characterStates.Find(character, state) : null;
-        if (!idle && (next == null || next.frames == null || next.frames.Length == 0))
-        {
-            Debug.LogWarning("Unknown prologue pose '" + character + "/" + state + "'. Build the Character Action Pack first.", this);
-            return;
-        }
+        PrologueCharacterState next = idle ? null : FindCharacterPose(character, state);
+        if (!idle && next == null) return;
         CancelCharacterGesture(layer);
         ApplyCharacterState(layer, next);
+    }
+
+    // Wait on the same clock that samples the pose so the next story cue
+    // starts after its last frame. The pose controls whether that frame holds.
+    private IEnumerator PlayCharacterPose(string character, string state)
+    {
+        if (!TryFindCharacter(character, out Layer layer)) yield break;
+        PrologueCharacterState next = FindCharacterPose(character, state);
+        if (next == null) yield break;
+
+        CancelCharacterGesture(layer);
+        ApplyCharacterState(layer, next);
+        int version = layer.poseVersion;
+        BeginCharacterAction();
+        try
+        {
+            while (IsPlaying && !skipping && layer.image != null && layer.poseVersion == version &&
+                   layer.state == next && layer.stateElapsed < next.Duration)
+                yield return null;
+
+            if (IsPlaying && !skipping && layer.image != null && layer.poseVersion == version) CompletedActions++;
+        }
+        finally
+        {
+            IsAnimating = false;
+        }
+    }
+
+    private PrologueCharacterState FindCharacterPose(string character, string id)
+    {
+        PrologueCharacterState pose = characterStates != null ? characterStates.Find(character, id) : null;
+        if (pose != null && pose.frames != null && pose.frames.Length > 0) return pose;
+        Debug.LogWarning("Unknown prologue pose '" + character + "/" + id + "'. Build the Character Action Pack first.", this);
+        return null;
     }
 
     // Gestures are finite and use whole logical-pixel offsets. Time.deltaTime
@@ -357,10 +439,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
         int poseVersion = layer.poseVersion;
         layer.gestureOrigin = layer.image.rectTransform.anchoredPosition;
         layer.gesturing = true;
-        lineReady = false;
-        IsAnimating = true;
-        action = null;
-        if (motion != null) motion.Stop();
+        BeginCharacterAction();
         float elapsed = 0f;
         try
         {
@@ -386,6 +465,14 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
             }
             IsAnimating = false;
         }
+    }
+
+    private void BeginCharacterAction()
+    {
+        lineReady = false;
+        IsAnimating = true;
+        action = null;
+        if (motion != null) motion.Stop();
     }
 
     private bool TryFindCharacter(string character, out Layer result)
@@ -503,11 +590,9 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
     private void FitStage()
     {
         if (viewport == null) return;
-        Canvas canvas = stage.GetComponent<Canvas>();
-        // An integer screen-pixel scale avoids uneven or blurred sprite pixels.
-        float scalePixels = Mathf.Floor(Mathf.Min(Screen.width / 320f, Screen.height / 180f));
-        if (scalePixels < 1) scalePixels = Mathf.Min(Screen.width / 320f, Screen.height / 180f);
-        float scale = scalePixels / Mathf.Max(.001f, canvas.scaleFactor);
+        Rect canvas = ((RectTransform)viewport.parent).rect;
+        Rect artwork = viewport.rect;
+        float scale = Mathf.Max(canvas.width / artwork.width, canvas.height / artwork.height);
         viewport.localScale = new Vector3(scale, scale, 1);
     }
 
@@ -605,6 +690,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
         DialogueHistory history = runner != null ? runner.GetComponent<DialogueHistory>() : null;
         if (history != null && history.IsOpen) history.Close();
         IsPlaying = false;
+        speakingCharacter = null;
         IsAnimating = false;
         if (motion != null) motion.Stop();
         ResetCharacterStates();
@@ -630,6 +716,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
             runner.RemoveCommandHandler("prologueShot");
             runner.RemoveCommandHandler("prologueAct");
             runner.RemoveCommandHandler("prologuePose");
+            runner.RemoveCommandHandler("prologuePlayPose");
             runner.RemoveCommandHandler("prologueGesture");
             runner.RemoveCommandHandler("prologueEnd");
         }

@@ -71,12 +71,13 @@ public class TutorialMemoryEcho : MemoryEcho
     }
     private IEnumerator PlayPreview()
     {
-        if (preview == null) preview = CreateReplayVisual("Key_Echo_Preview", ReplayImage, previewHeight);
+        if (preview == null) preview = CreateReplayVisual("Key_Echo_Preview", ReplayImage, previewHeight, "MumEcho/Reach");
         Vector3 position = GetComponent<Collider2D>().bounds.center + (Vector3)previewOffset;
         if (hasAnimatedReveal) preview.RevealAt(position);
         else preview.RevealWithRisingOutline(position);
 
         yield return preview.FadeTo(0.85f, previewDuration, () => Blocked);
+        if (preview.HasPoses) yield return preview.Hold(1f, () => Blocked);
         hasAnimatedReveal = true;
         sequence.FinishPreview();
         waitForRelease = Keyboard.current != null && Keyboard.current.eKey.isPressed;

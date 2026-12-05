@@ -31,6 +31,7 @@ public class TutorialMemoryState : MonoBehaviour
     public string FragmentLabel(int i) => fragmentLabels[i];
     public string EchoName(int i) => echoNames[i];
     public string EchoDescription(int i) => echoDescriptions[i];
+    public Sprite EchoSprite(int i) => echoes[i] != null ? echoes[i].Sprite : null;
     public bool HasFragment(int i) => i >= 0 && i < fragments.Length &&
         fragments[i] != null && LevelInventory.Instance != null &&
         LevelInventory.Instance.memoryFragments.Contains(fragments[i]);

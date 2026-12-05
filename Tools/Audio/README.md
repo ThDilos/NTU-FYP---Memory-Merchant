@@ -12,7 +12,11 @@ Files live in `Assets/Marcus/Audio/Resources/MemoryMerchantAudio`:
 | music_memory.wav | 60 BPM, lower and sparser variation; Memory World |
 | music_puzzle.wav | 88 BPM, brighter variation; photograph puzzle |
 | button.wav | Short soft UI click |
-| dialogue.wav | Quiet text blip, capped at one every 75 ms |
+| camera_shutter.wav | Two mechanical snaps for Aunt’s graduation photographs |
+| key_turn.wav | Metal tumblers and a latch for the shop door and cabinet key |
+| dialogue.wav | Quiet typewriter tick for narration |
+| talk_jade.wav / talk_aunt.wav | Light and warm pixel voices for Jade and Aunt |
+| talk_mem.wav / talk_neutral.wav | Hollow pixel tap for Mem and a rounded voice for other speakers |
 | purchase.wav | Three bright metallic notes on successful purchases and coin rewards |
 | footstep_0.wav / footstep_1.wav | Alternating soft shoe taps |
 | interact.wav | Object interaction and picking up draggable words/manual |

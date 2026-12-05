@@ -13,6 +13,7 @@ title: Tutorial_Memory_Introduction
 title: Tutorial_Mother_Message
 ---
 // Starts after restoring and entering the Study. Edit Mother's approved dialogue here.
+<<familyPhotoShow>>
 Father: You're here, Jade. 
 Mother: Hello, Jade. #line:tutorial_mother_001
 <<portrait Character_Image JadeSmile_0>>
@@ -35,7 +36,7 @@ Father: My daughter, Jade, are you ready?
     -> ... I will try my best.
 -> I am ready.
     Father: I knew you would be.
-Father: That's my girl. Remember to say strong despite the hurdles ahead.
+Father: That's my girl. Remember to stay strong despite the hurdles ahead.
 Father: We will learn, grow and conquer them.
 Father: Now, then. As the 17th successor, I hereby declare you the 18th successor of the memory shop.
 Father: Mem, I will now entrust her with you. Please guide her well.
@@ -43,12 +44,16 @@ Mem: I understand, Master. I shall guide her to the best of my ability.
 Father: Mem, Jade is now your master.
 Mother: All the best, Jade.
 
+<<portrait Character_Image JadeWorried_0>>
 Jade: Wait! I still have many things to ask you about.
+<<portrait Character_Image JadeWorried_0>>
 Jade: Why did you leave me? Where did you go? What happened?
 Father: We wish we could stay longer.
 Mother: ...You will need to discover it in your own time.
+<<portrait Character_Image JadeWorried_0>>
 Jade: Please don't go.
 Mother: Remember, my dear... Even if we are not here, we love you deeply from our heart...
+<<familyPhotoFarewell>>
 Father: You are always our pride and joy...
 <<memory_complete>>
 ===
@@ -79,7 +84,6 @@ title: FamilyPhoto
 Jade: It’s a photo of a family. That child… It looks like me when I was young.
  
 Jade: Then are those two my parents?
-<<portrait Character_Image none>>
 Mem: You have succeeded in collecting your first memory fragment. Congratulations.
 
 <<cameraShift EchoTarget 0.75>>

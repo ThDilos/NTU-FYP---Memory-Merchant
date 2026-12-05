@@ -27,6 +27,8 @@ public sealed class PrologueCharacterState
     public string character;
     public string id;
     public Texture2D[] frames = Array.Empty<Texture2D>();
+    [Tooltip("Optional ambient blink for a single-frame pose.")]
+    public Texture2D blink;
     [Min(.1f)] public float framesPerSecond = 6f;
     public bool loop = true;
     public bool returnToIdle;

@@ -148,6 +148,8 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayButton() => PlayEffect(sfxSource, "button", .55f);
     public void PlayInteraction() => PlayEffect(sfxSource, "interact", .55f);
+    public void PlayCameraShutter() => PlayEffect(sfxSource, "camera_shutter", .74f);
+    public void PlayKeyTurn() => PlayEffect(sfxSource, "key_turn", .72f);
     public void PlayPurchase() => PlayEffect(sfxSource, "purchase", .75f);
     public void PlayCollection() => PlayEffect(sfxSource, "collect", .65f);
     public void PlayPlacement() => PlayEffect(sfxSource, "place", .55f);
@@ -157,7 +159,16 @@ public class AudioManager : MonoBehaviour
         // No blip storm on hurry-up/2x; ignore spaces, punctuation and paused text.
         if (!char.IsLetterOrDigit(character) || Time.timeScale <= 0f || Time.unscaledTime < nextDialogueSound) return;
         nextDialogueSound = Time.unscaledTime + .075f;
-        PlayEffect(dialogueSource, "dialogue", .35f);
+        PlayDialogueTone("dialogue", 1f, .35f);
+    }
+
+    internal void PlayDialogueTone(string effectName, float pitch, float gain)
+    {
+        if (dialogueSource == null || !effects.TryGetValue(effectName, out var clip) || clip == null) return;
+        dialogueSource.clip = clip;
+        dialogueSource.pitch = pitch;
+        dialogueSource.volume = sfxVolume * gain;
+        dialogueSource.Play();
     }
     private void OnDestroy()
     {

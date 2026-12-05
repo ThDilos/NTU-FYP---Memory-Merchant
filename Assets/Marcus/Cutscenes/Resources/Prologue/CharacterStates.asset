@@ -17,6 +17,7 @@ MonoBehaviour:
     id: idle
     frames:
     - {fileID: 2800000, guid: 20c8622fe78da7a48b396de1f7fe39b3, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
@@ -25,6 +26,7 @@ MonoBehaviour:
     frames:
     - {fileID: 2800000, guid: 32e558061f559c4479505b79bd013d37, type: 3}
     - {fileID: 2800000, guid: 2030403c11292d04ba0a8295d8829b15, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 1
     returnToIdle: 0
@@ -32,6 +34,7 @@ MonoBehaviour:
     id: thinking
     frames:
     - {fileID: 2800000, guid: b6a25779dc5a04a4cb893eafa8c71ece, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
@@ -39,13 +42,31 @@ MonoBehaviour:
     id: surprised
     frames:
     - {fileID: 2800000, guid: 3d8350d08196bc64497c82a761727d65, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
+    loop: 0
+    returnToIdle: 0
+  - character: Jade
+    id: photo-smile
+    frames:
+    - {fileID: 2800000, guid: 0ae6e846b7115c98ad00986a7f276436, type: 3}
+    blink: {fileID: 0}
+    framesPerSecond: 8
+    loop: 0
+    returnToIdle: 0
+  - character: Jade
+    id: parents-reaction
+    frames:
+    - {fileID: 2800000, guid: ebdb82df3a3042c7bdfd68d96bd01c19, type: 3}
+    blink: {fileID: 0}
+    framesPerSecond: 8
     loop: 0
     returnToIdle: 0
   - character: Jade
     id: inspect
     frames:
     - {fileID: 2800000, guid: ce96989ae8152164ba782d7faee76e18, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
@@ -53,6 +74,7 @@ MonoBehaviour:
     id: receive
     frames:
     - {fileID: 2800000, guid: 098bc5560fccbe743a903474305ceff6, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
@@ -60,14 +82,16 @@ MonoBehaviour:
     id: reach
     frames:
     - {fileID: 2800000, guid: 098bc5560fccbe743a903474305ceff6, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
   - character: Aunt
     id: idle
     frames:
-    - {fileID: 2800000, guid: 02ada0d30349da046b487c5e28ee6b76, type: 3}
-    framesPerSecond: 6
+    - {fileID: 2800000, guid: 5ce16301004448118bc939b15d335c07, type: 3}
+    blink: {fileID: 2800000, guid: 981bfd3822274180916a5933145e7f44, type: 3}
+    framesPerSecond: 8
     loop: 0
     returnToIdle: 0
   - character: Aunt
@@ -75,6 +99,7 @@ MonoBehaviour:
     frames:
     - {fileID: 2800000, guid: c3764af83455a21449a487c1a87577d9, type: 3}
     - {fileID: 2800000, guid: 1d43c4f128b92d546a3d20d9ccd0a00d, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 1
     returnToIdle: 0
@@ -82,6 +107,7 @@ MonoBehaviour:
     id: point
     frames:
     - {fileID: 2800000, guid: 241a65a6ab7f903419c5617082c780e8, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
@@ -89,6 +115,7 @@ MonoBehaviour:
     id: reassure
     frames:
     - {fileID: 2800000, guid: d2b89a0ba0d66b44bbc6a3ba301c7431, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
@@ -96,6 +123,7 @@ MonoBehaviour:
     id: explain
     frames:
     - {fileID: 2800000, guid: 7e25f598809aa3448ad7ca00e12561ca, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
@@ -103,6 +131,7 @@ MonoBehaviour:
     id: offer
     frames:
     - {fileID: 2800000, guid: 18b415be5afac1043b966650df50d486, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
     loop: 0
     returnToIdle: 0
@@ -110,7 +139,69 @@ MonoBehaviour:
     id: reach
     frames:
     - {fileID: 2800000, guid: 18b415be5afac1043b966650df50d486, type: 3}
+    blink: {fileID: 0}
     framesPerSecond: 6
+    loop: 0
+    returnToIdle: 0
+  - character: Aunt
+    id: photo-raise
+    frames:
+    - {fileID: 2800000, guid: 09a0d232ed8c460ab8ba7c833e18371c, type: 3}
+    - {fileID: 2800000, guid: 5b9ac49b5482450e8420423f82970c67, type: 3}
+    - {fileID: 2800000, guid: eb80749823844decbad23dc5349d0285, type: 3}
+    - {fileID: 2800000, guid: dcb5727adb764c18a672ffb021a5915d, type: 3}
+    - {fileID: 2800000, guid: 2ccd1725364e4289b1eff22b388623f5, type: 3}
+    - {fileID: 2800000, guid: 1efe0b73b87e4fecbe9ccb1c0f6e7e6e, type: 3}
+    blink: {fileID: 0}
+    framesPerSecond: 8
+    loop: 0
+    returnToIdle: 0
+  - character: Aunt
+    id: photo-lower
+    frames:
+    - {fileID: 2800000, guid: 1efe0b73b87e4fecbe9ccb1c0f6e7e6e, type: 3}
+    - {fileID: 2800000, guid: 2ccd1725364e4289b1eff22b388623f5, type: 3}
+    - {fileID: 2800000, guid: dcb5727adb764c18a672ffb021a5915d, type: 3}
+    - {fileID: 2800000, guid: eb80749823844decbad23dc5349d0285, type: 3}
+    - {fileID: 2800000, guid: 5b9ac49b5482450e8420423f82970c67, type: 3}
+    - {fileID: 2800000, guid: 09a0d232ed8c460ab8ba7c833e18371c, type: 3}
+    - {fileID: 2800000, guid: 5ce16301004448118bc939b15d335c07, type: 3}
+    blink: {fileID: 0}
+    framesPerSecond: 8
+    loop: 0
+    returnToIdle: 1
+  - character: Aunt
+    id: serious
+    frames:
+    - {fileID: 2800000, guid: 15872ff408fc4cdc94f78af58bb23d35, type: 3}
+    blink: {fileID: 2800000, guid: b940fa44ffa2498085336f96411c57f0, type: 3}
+    framesPerSecond: 8
+    loop: 0
+    returnToIdle: 0
+  - character: Aunt
+    id: nod
+    frames:
+    - {fileID: 2800000, guid: 5ce16301004448118bc939b15d335c07, type: 3}
+    - {fileID: 2800000, guid: 8d8910e4ae3d4891b40054f26341d127, type: 3}
+    - {fileID: 2800000, guid: f9fd314d1f0e4bda9b7893bd5095168c, type: 3}
+    - {fileID: 2800000, guid: f9fd314d1f0e4bda9b7893bd5095168c, type: 3}
+    - {fileID: 2800000, guid: 8d8910e4ae3d4891b40054f26341d127, type: 3}
+    - {fileID: 2800000, guid: 5ce16301004448118bc939b15d335c07, type: 3}
+    blink: {fileID: 0}
+    framesPerSecond: 8
+    loop: 0
+    returnToIdle: 1
+  - character: Aunt
+    id: key-offer
+    frames:
+    - {fileID: 2800000, guid: ba36e5befae04d4a80f064e3e053d4ef, type: 3}
+    - {fileID: 2800000, guid: c4354612557d4c0995d30109a4954c44, type: 3}
+    - {fileID: 2800000, guid: bda4532682454c4d9f2db2ad9b48f0bc, type: 3}
+    - {fileID: 2800000, guid: 2c1c32c3046a4ff386fc908ce2f7920b, type: 3}
+    - {fileID: 2800000, guid: 9bbd0aea046342d2b2c711509b8da4c9, type: 3}
+    - {fileID: 2800000, guid: 17fa6603c9294cb88c6655b925bf372c, type: 3}
+    blink: {fileID: 0}
+    framesPerSecond: 8
     loop: 0
     returnToIdle: 0
   gestures:

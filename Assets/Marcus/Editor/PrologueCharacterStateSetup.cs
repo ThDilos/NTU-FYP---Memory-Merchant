@@ -5,14 +5,15 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-// This optional pack adds assets beside the existing prologue. It never rebuilds
-// the shot library, changes its layout, or inserts commands into the story.
+// Builds the reusable prologue actor poses without changing shot layouts.
 public static class PrologueCharacterStateSetup
 {
     public const string LibraryPath = "Assets/Marcus/Cutscenes/Resources/Prologue/CharacterStates.asset";
     public const string TextureRoot = "Assets/Marcus/Cutscenes/CharacterActions/Textures";
     private const string ExistingRoot = "Assets/Marcus/Cutscenes/Prologue/Textures";
     private const string ClipRoot = "Assets/Marcus/Cutscenes/CharacterActions/Animations";
+    private const string AuntIdle = "aunt-prologue-b";
+    private const float StagePoseFps = 8f;
 
     private static readonly string[] NewTextures = {
         "jade-thinking", "jade-surprised", "jade-inspect", "jade-talk-0", "jade-talk-1",
@@ -30,21 +31,31 @@ public static class PrologueCharacterStateSetup
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         foreach (string name in NewTextures) ConfigureTexture(TextureRoot + "/" + name + ".png");
 
+        string[] photo = AuntMotion("photo", 6);
+        string[] key = AuntMotion("key", 6);
         var states = new List<PrologueCharacterState> {
             State("Jade", "idle", Old("jade-original")),
             State("Jade", "talk", New("jade-talk-0"), New("jade-talk-1")),
             State("Jade", "thinking", New("jade-thinking")),
             State("Jade", "surprised", New("jade-surprised")),
+            StageState("Jade", "photo-smile", new[] { "jade-photo-smile" }),
+            StageState("Jade", "parents-reaction", new[] { "jade-prologue-parents-reaction" }),
             State("Jade", "inspect", New("jade-inspect")),
             State("Jade", "receive", Old("jade-receive-original")),
             State("Jade", "reach", Old("jade-receive-original")),
-            State("Aunt", "idle", Old("aunt-original")),
+            StageState("Aunt", "idle", new[] { AuntIdle }, blink: AuntIdle + "-blink"),
             State("Aunt", "talk", New("aunt-talk-0"), New("aunt-talk-1")),
             State("Aunt", "point", New("aunt-point")),
             State("Aunt", "reassure", New("aunt-reassure")),
             State("Aunt", "explain", New("aunt-explain")),
             State("Aunt", "offer", Old("aunt-offer-original")),
             State("Aunt", "reach", Old("aunt-offer-original")),
+            StageState("Aunt", "photo-raise", photo),
+            StageState("Aunt", "photo-lower", photo.Reverse().Append(AuntIdle).ToArray(), returnToIdle: true),
+            StageState("Aunt", "serious", new[] { AuntIdle + "-serious" }, blink: AuntIdle + "-serious-blink"),
+            StageState("Aunt", "nod", new[] { AuntIdle, AuntIdle + "-nod-1", AuntIdle + "-nod-2",
+                AuntIdle + "-nod-2", AuntIdle + "-nod-1", AuntIdle }, returnToIdle: true),
+            StageState("Aunt", "key-offer", key),
         };
         var gestures = new[] {
             Gesture("nod", "Nod", "", new Vector2(0,0),new Vector2(0,-1),new Vector2(0,-1),new Vector2(0,0),new Vector2(0,0),new Vector2(0,-1),new Vector2(0,0)),
@@ -78,6 +89,30 @@ public static class PrologueCharacterStateSetup
     }
     private static Texture2D Old(string name) => AssetDatabase.LoadAssetAtPath<Texture2D>(ExistingRoot+"/"+name+".png");
     private static Texture2D New(string name) => AssetDatabase.LoadAssetAtPath<Texture2D>(TextureRoot+"/"+name+".png");
+
+    private static string[] AuntMotion(string action, int frameCount) =>
+        Enumerable.Range(1, frameCount).Select(frame => $"{AuntIdle}-{action}-{frame:00}").ToArray();
+
+    private static PrologueCharacterState StageState(string character, string id, string[] frames,
+        bool returnToIdle = false, string blink = null)
+    {
+        Texture2D[] textures = frames.Select(Old).ToArray();
+        Texture2D blinkTexture = blink == null ? null : Old(blink);
+        if (textures.Any(frame => frame == null || frame.width != 64 || frame.height != 96) ||
+            (blink != null && (blinkTexture == null || blinkTexture.width != 64 || blinkTexture.height != 96)))
+            throw new InvalidOperationException($"{character}/{id} requires prepared 64×96 prologue textures.");
+
+        return new PrologueCharacterState
+        {
+            character = character,
+            id = id,
+            frames = textures,
+            blink = blinkTexture,
+            framesPerSecond = StagePoseFps,
+            loop = false,
+            returnToIdle = returnToIdle
+        };
+    }
 
     private static PrologueCharacterGesture Gesture(string id, string clipName, string pose, params Vector2[] offsets)
     {

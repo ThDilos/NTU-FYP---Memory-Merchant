@@ -21,6 +21,7 @@ public class TutorialManualPages : MonoBehaviour
     private Button removeEchoButton;
     private TMP_Text[] echoSlotLabels;
     private Image[] echoSlotCards;
+    private Image keyEchoThumbnail;
     private LevelInventory echoInventory;
     private Image[] blankFrames;
     private Image[] blankPapers;
@@ -140,7 +141,7 @@ public class TutorialManualPages : MonoBehaviour
         TMP_Text fragmentTitle = BoardLabel("Fragment_Explanation_Heading", "FRAGMENTS  /  CLUES TO AN EVENT", new Vector2(330, -55),
             new Vector2(486, 34), 22, TextAlignmentOptions.MidlineLeft, true, controls);
         fragmentTitle.color = new Color(0.55f, 0.27f, 0.18f);
-        TMP_Text fragmentHelp = BoardLabel("Fragment_Explanation", "Press E near a Fragment to collect it.\nArrange the clues in Reconstruction\nto piece the memory together.",
+        TMP_Text fragmentHelp = BoardLabel("Fragment_Explanation", "Hold E near a fragment to collect it.\nArrange the clues in Reconstruction\nto piece the memory together.",
             new Vector2(330, -138), new Vector2(486, 132), 24, TextAlignmentOptions.TopLeft, false, controls);
         fragmentHelp.lineSpacing = 8;
         TMP_Text note = BoardLabel("Echo_Upgrade_Note", "Extra Echo slots unlock through shop upgrades.", new Vector2(330, -238),
@@ -167,12 +168,17 @@ public class TutorialManualPages : MonoBehaviour
             label.lineSpacing = 6;
             echoSlotLabels[i] = label;
         }
+        keyEchoThumbnail = Area("Cabinet_Key_Echo_Thumbnail", new Vector2(164, 184),
+            new Vector2(76, 140), Color.white, false, echoSlotCards[0].rectTransform);
+        keyEchoThumbnail.preserveAspect = true;
     }
     private void RefreshEchoSlots()
     {
         if (echoSlotLabels == null) return;
         int capacity = LevelInventory.Instance != null ? LevelInventory.Instance.EchoSlotCount : 1;
         bool hasKeyEcho = state.EchoStored(0);
+        keyEchoThumbnail.sprite = hasKeyEcho ? state.EchoSprite(0) : null;
+        keyEchoThumbnail.enabled = keyEchoThumbnail.sprite != null;
         echoSlotLabels[0].text = hasKeyEcho
             ? "<size=30><b>Slot 1</b></size>\n<size=20>STORED ACTION</size>\n\n<b>" + state.EchoName(0) + "</b>\n\n" + state.EchoDescription(0)
             : "<size=30><b>Slot 1</b></size>\n<size=20>EMPTY</size>\n\nCapture an Echo to store a remembered action here.\n\nHold its slot number near the matching obstacle to replay it.";

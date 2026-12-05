@@ -59,7 +59,7 @@ internal sealed class TutorialMemoryEffects
         internal const float LatchDuration = .26f;
         internal const float Duration = .56f;
         private readonly TutorialMemoryEffects effect;
-        private readonly SpriteRenderer originalLock, latch, door, gleam;
+        private readonly SpriteRenderer originalLock, latch, interior, door, gleam;
         private readonly GameEffectAtlas atlas;
         private readonly bool wasEnabled;
         private readonly Vector3 latchCenter, doorScale;
@@ -73,9 +73,11 @@ internal sealed class TutorialMemoryEffects
             effect = new TutorialMemoryEffects(owner, "Cabinet_Unlock_Effect");
             originalLock = lockArt;
             wasEnabled = originalLock.enabled;
-            // Only the lock ring and the open door swing. The exclamation mark and recorder are separate.
+            // The room underneath includes a painted padlock. Cover it with the recorder compartment as the door opens.
             latch = effect.AddSlice(lockArt, "Cabinet_Latch", new Rect(147, 61, 8, 10), new Vector2(.5f, .5f));
+            interior = effect.AddSlice(openArt, "Cabinet_Recorder_Compartment", new Rect(139, 56, 17, 26), new Vector2(.5f, .5f));
             door = effect.AddSlice(openArt, "Cabinet_Door_Settle", new Rect(156, 56, 7, 26), new Vector2(0f, .5f));
+            door.sortingOrder = interior.sortingOrder + 1;
             latchCenter = latch.transform.position;
             latchRotation = latch.transform.rotation;
             doorRotation = door.transform.rotation;
@@ -96,6 +98,7 @@ internal sealed class TutorialMemoryEffects
         {
             bool turning = time < LatchDuration;
             latch.enabled = turning;
+            interior.enabled = !turning;
             door.enabled = !turning;
             if (gleam != null) gleam.enabled = turning;
             if (turning)

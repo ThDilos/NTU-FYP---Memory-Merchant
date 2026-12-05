@@ -50,11 +50,11 @@ MonoBehaviour:
       sway: 0
     - name: Jade
       characterId: 
-      texture: {fileID: 2800000, guid: 20c8622fe78da7a48b396de1f7fe39b3, type: 3}
+      texture: {fileID: 2800000, guid: 49916033b0a845359a0ebf9208ed9718, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
-      blink: {fileID: 2800000, guid: 30d430aa4b28712479da1d05c5d4552e, type: 3}
-      speakingPose: {fileID: 2800000, guid: 098bc5560fccbe743a903474305ceff6, type: 3}
+      blink: {fileID: 2800000, guid: 1e36a37c802644cabfd53d672e41341a, type: 3}
+      speakingPose: {fileID: 0}
       position: {x: 98, y: 58}
       size: {x: 64, y: 96}
       color: {r: 1, g: 1, b: 1, a: 1}
@@ -63,11 +63,11 @@ MonoBehaviour:
       sway: 0
     - name: Aunt
       characterId: 
-      texture: {fileID: 2800000, guid: 02ada0d30349da046b487c5e28ee6b76, type: 3}
+      texture: {fileID: 2800000, guid: 5ce16301004448118bc939b15d335c07, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
-      blink: {fileID: 2800000, guid: 00f713f50a60b8343968201b1b43f50f, type: 3}
-      speakingPose: {fileID: 2800000, guid: 18b415be5afac1043b966650df50d486, type: 3}
+      blink: {fileID: 2800000, guid: 981bfd3822274180916a5933145e7f44, type: 3}
+      speakingPose: {fileID: 0}
       position: {x: 146, y: 58}
       size: {x: 64, y: 96}
       color: {r: 1, g: 1, b: 1, a: 1}
@@ -142,11 +142,11 @@ MonoBehaviour:
       sway: 0
     - name: Jade
       characterId: 
-      texture: {fileID: 2800000, guid: 20c8622fe78da7a48b396de1f7fe39b3, type: 3}
+      texture: {fileID: 2800000, guid: 49916033b0a845359a0ebf9208ed9718, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
-      blink: {fileID: 2800000, guid: 30d430aa4b28712479da1d05c5d4552e, type: 3}
-      speakingPose: {fileID: 2800000, guid: 098bc5560fccbe743a903474305ceff6, type: 3}
+      blink: {fileID: 2800000, guid: 1e36a37c802644cabfd53d672e41341a, type: 3}
+      speakingPose: {fileID: 0}
       position: {x: 98, y: 58}
       size: {x: 64, y: 96}
       color: {r: 1, g: 1, b: 1, a: 1}
@@ -155,11 +155,11 @@ MonoBehaviour:
       sway: 0
     - name: Aunt
       characterId: 
-      texture: {fileID: 2800000, guid: 02ada0d30349da046b487c5e28ee6b76, type: 3}
+      texture: {fileID: 2800000, guid: 5ce16301004448118bc939b15d335c07, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
-      blink: {fileID: 2800000, guid: 00f713f50a60b8343968201b1b43f50f, type: 3}
-      speakingPose: {fileID: 2800000, guid: 18b415be5afac1043b966650df50d486, type: 3}
+      blink: {fileID: 2800000, guid: 981bfd3822274180916a5933145e7f44, type: 3}
+      speakingPose: {fileID: 0}
       position: {x: 146, y: 58}
       size: {x: 64, y: 96}
       color: {r: 1, g: 1, b: 1, a: 1}
@@ -272,18 +272,44 @@ MonoBehaviour:
       width: 320
       height: 180
     layers:
+    - name: Doorway
+      characterId: 
+      texture: {fileID: 2800000, guid: 86b9c5f608cd5a078e07307b323e42c1, type: 3}
+      sprite: {fileID: 0}
+      idleTexture: {fileID: 0}
+      blink: {fileID: 0}
+      speakingPose: {fileID: 0}
+      position: {x: 204, y: 63}
+      size: {x: 35, y: 67}
+      color: {r: 1, g: 1, b: 1, a: 1}
+      frameCount: 1
+      framesPerSecond: 8
+      sway: 0
+    - name: DoorLeaf
+      characterId: 
+      texture: {fileID: 2800000, guid: b0f10351451e5d85a4c21301a9196da6, type: 3}
+      sprite: {fileID: 0}
+      idleTexture: {fileID: 0}
+      blink: {fileID: 0}
+      speakingPose: {fileID: 0}
+      position: {x: 204, y: 63}
+      size: {x: 35, y: 67}
+      color: {r: 1, g: 1, b: 1, a: 1}
+      frameCount: 1
+      framesPerSecond: 8
+      sway: 0
     - name: Jade
       characterId: 
-      texture: {fileID: 2800000, guid: 762fa9f980fff9944b4453e84384a029, type: 3}
+      texture: {fileID: 2800000, guid: f6d8e781deb9449aba25a10329e66e9e, type: 3}
       sprite: {fileID: 0}
-      idleTexture: {fileID: 2800000, guid: 98bca0c6e4e958c4bac2a04eb3b46f8c, type: 3}
+      idleTexture: {fileID: 2800000, guid: 49916033b0a845359a0ebf9208ed9718, type: 3}
       blink: {fileID: 0}
       speakingPose: {fileID: 0}
       position: {x: 98, y: 58}
       size: {x: 64, y: 96}
       color: {r: 1, g: 1, b: 1, a: 1}
-      frameCount: 2
-      framesPerSecond: 3
+      frameCount: 8
+      framesPerSecond: 8
       sway: 0
     - name: Key
       characterId: 
@@ -307,8 +333,12 @@ MonoBehaviour:
       clip: {fileID: 7400000, guid: dd1d96f2ec1718e4193195c6ff8cd362, type: 2}
       walkingLayer: 
       interactionCue: 1
+    - id: enter
+      clip: {fileID: 7400000, guid: d8292e90b100969418cc9b6f65b535bb, type: 2}
+      walkingLayer: Jade
+      interactionCue: 0
   - id: interior
-    background: {fileID: 2800000, guid: e373366c9480d8f4aa36da559471a947, type: 3}
+    background: {fileID: 2800000, guid: 81b3becd917d4455b0129e662aa9185b, type: 3}
     cameraRect:
       serializedVersion: 2
       x: 0
@@ -323,7 +353,7 @@ MonoBehaviour:
       idleTexture: {fileID: 0}
       blink: {fileID: 0}
       speakingPose: {fileID: 0}
-      position: {x: 147, y: 59}
+      position: {x: 147, y: 60}
       size: {x: 27, y: 38}
       color: {r: 1, g: 1, b: 1, a: 1}
       frameCount: 1

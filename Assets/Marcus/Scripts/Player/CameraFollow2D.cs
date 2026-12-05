@@ -19,11 +19,15 @@ public class CameraFollow2D : MonoBehaviour
     [Tooltip("Frame the room from this sprite's world bounds and keep focus shots inside its artwork.")]
     [SerializeField] private SpriteRenderer framingBackground;
 
-    [Tooltip("Fill the viewport width with the room artwork while keeping both sides of the room visible.")]
+    [Tooltip("Fill the entire viewport using the room artwork. Wider or taller displays crop the surplus edges.")]
     [SerializeField] private bool fillFramingWidth;
 
     [Tooltip("Vertical alignment when the room is taller than the viewport. Centre is 0.5.")]
     [SerializeField, Range(0f, 1f)] private float verticalCropAlignment = .5f;
+
+    [Header("Scrolling map (optional)")]
+    [Tooltip("World-space rectangle covered by the painted map. An empty rectangle leaves tracking unrestricted.")]
+    [SerializeField] private Rect paintedMapBounds;
 
     private Vector3 velocity;
 
@@ -33,6 +37,7 @@ public class CameraFollow2D : MonoBehaviour
     private Vector3 startingPosition;
     private bool returningToStart;
     private Camera viewCamera;
+    private float authoredSize;
     private float startingSize;
     private float focusSize;
     private float zoomVelocity;
@@ -45,7 +50,7 @@ public class CameraFollow2D : MonoBehaviour
         startingPosition = transform.position;
         viewCamera = GetComponent<Camera>();
         if (viewCamera != null)
-            startingSize = focusSize = viewCamera.orthographicSize;
+            authoredSize = startingSize = focusSize = viewCamera.orthographicSize;
         RefreshRoomFraming();
     }
 
@@ -114,7 +119,12 @@ public class CameraFollow2D : MonoBehaviour
         zoomVelocity = 0f;
     }
 
-    private bool HasRoomFraming => framingBackground != null && viewCamera != null && viewCamera.orthographic;
+    private bool HasMapBounds => paintedMapBounds.width > 0f && paintedMapBounds.height > 0f;
+    private bool FillsViewport => fillFramingWidth || HasMapBounds;
+    private bool HasRoomFraming => viewCamera != null && viewCamera.orthographic && (HasMapBounds || framingBackground != null);
+    private Bounds RoomBounds => HasMapBounds
+        ? new Bounds(paintedMapBounds.center, paintedMapBounds.size)
+        : framingBackground.bounds;
 
     private void RefreshRoomFraming()
     {
@@ -122,11 +132,12 @@ public class CameraFollow2D : MonoBehaviour
         float aspect = Mathf.Max(.001f, viewCamera.aspect);
         if (Mathf.Approximately(aspect, framingAspect)) return;
         framingAspect = aspect;
-        Bounds room = framingBackground.bounds;
+        Bounds room = RoomBounds;
         float sizeToFitWidth = room.extents.x / aspect;
-        startingSize = fillFramingWidth
-            ? sizeToFitWidth
+        startingSize = FillsViewport
+            ? Mathf.Min(room.extents.y, sizeToFitWidth)
             : Mathf.Max(room.extents.y, sizeToFitWidth);
+        if (HasMapBounds) startingSize = Mathf.Min(startingSize, authoredSize);
         float verticalCrop = Mathf.Max(0f, room.extents.y - startingSize);
         float verticalOffset = Mathf.Lerp(-verticalCrop, verticalCrop, verticalCropAlignment);
         startingPosition = new Vector3(room.center.x, room.center.y + verticalOffset, startingPosition.z);
@@ -138,25 +149,26 @@ public class CameraFollow2D : MonoBehaviour
             velocity = Vector3.zero;
             zoomVelocity = 0f;
         }
-        else if (fillFramingWidth && viewCamera.orthographicSize > startingSize)
+        else if (FillsViewport && viewCamera.orthographicSize > startingSize)
         {
             // A resize can make the previous zoom expose the edge of the room for a frame.
             viewCamera.orthographicSize = startingSize;
             zoomVelocity = 0f;
         }
+        transform.position = ClampToRoom(transform.position);
     }
 
     private float GetFocusSize()
     {
         if (requestedFocusSize <= 0f) return startingSize;
-        return fillFramingWidth && HasRoomFraming
+        return FillsViewport && HasRoomFraming
             ? Mathf.Min(requestedFocusSize, startingSize)
             : requestedFocusSize;
     }
 
     private Vector3 ClampToRoom(Vector3 position)
     {
-        Bounds room = framingBackground.bounds;
+        Bounds room = RoomBounds;
         float halfHeight = viewCamera.orthographicSize;
         float halfWidth = halfHeight * viewCamera.aspect;
         position.x = halfWidth >= room.extents.x ? room.center.x

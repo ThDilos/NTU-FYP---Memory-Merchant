@@ -43,7 +43,7 @@ public class TutorialLockedCabinet : MemoryEcho
     {
         base.Update();
         interactionPrompt = state != null && state.EchoStored(0)
-            ? "Use Key Echo: press 1" : "Locked - capture the Key Echo first";
+            ? "Use Key Echo: hold 1" : "Locked - capture the Key Echo first";
         if (Keyboard.current == null || Blocked || !IsInteractable)
         { holdElapsed = 0f; holdTriggered = false; return; }
         bool held = Keyboard.current.digit1Key.isPressed || Keyboard.current.numpad1Key.isPressed;
@@ -81,35 +81,38 @@ public class TutorialLockedCabinet : MemoryEcho
     private IEnumerator PlayCabinetReplay()
     {
         if (replayImage == null)
-            replayImage = CreateReplayVisual("Cabinet_Key_Echo_Replay", replayPlaceholderSprite, replayHeight);
+            replayImage = CreateReplayVisual("Cabinet_Key_Echo_Replay", replayPlaceholderSprite, replayHeight, "MumEcho/Unlock");
         Vector3 origin = interactionArea != null ? interactionArea.bounds.center : transform.position;
         origin += (Vector3)replayOffset;
-        yield return PlayReplayVisual(replayImage, origin, replayDuration, () => Blocked, goldOutline: true);
+        yield return PlayReplayVisual(replayImage, origin, replayDuration, () => Blocked, goldOutline: true, onAction: DrawCabinetAction);
         while (Blocked) yield return null;
-        if (!state.EchoStored(0)) { replayRoutine = null; replay.Reset(); yield break; }
-
-        if (visuals.openCabinetWithRecorder != null)
-            cabinetMotion = TutorialMemoryEffects.CabinetMotion.Create(transform, GetComponent<SpriteRenderer>(),
-                visuals.openCabinetWithRecorder.GetComponent<SpriteRenderer>());
-        if (cabinetMotion != null)
-        {
-            AudioManager.Instance?.PlayInteraction();
-            for (float time = 0f; time < TutorialMemoryEffects.CabinetMotion.Duration;)
-            {
-                yield return null;
-                if (Blocked) continue;
-                time += Time.deltaTime;
-                cabinetMotion.Draw(time);
-            }
-            ClearCabinetMotion();
-        }
 
         replayRoutine = null;
-        if (!state.EchoStored(0) || !replay.Finish()) { replay.Reset(); yield break; }
+        if (!state.EchoStored(0) || !replay.Finish())
+        {
+            ResetReplay();
+            yield break;
+        }
         visuals.OpenCabinet();
+        ClearCabinetMotion();
         AudioManager.Instance?.PlayInteraction();
         state.DiscoverEcho(1);
         replayCompleted.Invoke();
+    }
+
+    private void DrawCabinetAction(float progress)
+    {
+        // Frame four turns the wrist. The latch turns with it and the door swings as the hand withdraws.
+        float turnStart = EchoReplayVisual.PoseStart(4);
+        if (progress < turnStart || !state.EchoStored(0) || visuals.openCabinetWithRecorder == null) return;
+        if (cabinetMotion == null)
+        {
+            cabinetMotion = TutorialMemoryEffects.CabinetMotion.Create(transform, GetComponent<SpriteRenderer>(),
+                visuals.openCabinetWithRecorder.GetComponent<SpriteRenderer>());
+            if (cabinetMotion == null) return;
+            AudioManager.Instance?.PlayKeyTurn();
+        }
+        cabinetMotion.Draw(Mathf.InverseLerp(turnStart, 1f, progress) * TutorialMemoryEffects.CabinetMotion.Duration);
     }
 
     public void ResetReplay()

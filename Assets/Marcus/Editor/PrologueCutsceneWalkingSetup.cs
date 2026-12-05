@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -7,9 +6,13 @@ using UnityEngine;
 // Story actors have their own proportions. Never modify the Memory World sheet.
 public static class PrologueCutsceneWalkingSetup
 {
-    public const string SheetPath = "Assets/Marcus/Cutscenes/Prologue/Textures/jade-walk-cutscene-two-frame.png";
-    public const string IdlePath = "Assets/Marcus/Cutscenes/Prologue/Textures/jade-cutscene-idle.png";
-    private const string Source = "Deliverables/Prologue-Walking-2026-11-19/Sprites/";
+    private const string TextureRoot = "Assets/Marcus/Cutscenes/Prologue/Textures/";
+    private const string SheetPath = TextureRoot + "jade-prologue-walk.png";
+    private const string IdlePath = TextureRoot + "jade-prologue-smile.png";
+    private const string BlinkPath = TextureRoot + "jade-prologue-blink.png";
+    private const int FrameWidth = 64;
+    private const int FrameHeight = 96;
+    private const int WalkFrameCount = 8;
     private const string Library = "Assets/Marcus/Cutscenes/Resources/Prologue/PrologueCutscenes.asset";
     private const string ShopSpriteSheet = "Assets/Marcus/Environment/FYP memory merchant-Sheet.png";
     private const long ShopSpriteId = -6728740883493928157L;
@@ -30,27 +33,37 @@ public static class PrologueCutsceneWalkingSetup
         interior.actions = interior.actions.Where(a => a.id != "enter").ToArray();
         EditorUtility.SetDirty(library);
         AssetDatabase.SaveAssets();
-        Debug.Log($"CUTSCENE_WALK_READY: two exterior frames at {exteriorJade.framesPerSecond} frames per second, with the existing shop sprite indoors.");
+        Debug.Log($"CUTSCENE_WALK_READY: {exteriorJade.frameCount} exterior frames at {exteriorJade.framesPerSecond} frames per second, with the existing shop sprite indoors.");
     }
 
     internal static void PrepareTextures()
     {
-        Import(SheetPath, 1408, 1056);
-        Import(IdlePath, 704, 1056);
+        Import(SheetPath, FrameWidth * WalkFrameCount, FrameHeight);
+        Import(IdlePath, FrameWidth, FrameHeight);
+        Import(BlinkPath, FrameWidth, FrameHeight);
     }
 
-    internal static PrologueLayer CreateExteriorJade()
+    internal static PrologueLayer CreateStandingJade()
     {
         return new PrologueLayer
         {
             name = "Jade",
-            texture = AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath),
-            idleTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(IdlePath),
+            texture = AssetDatabase.LoadAssetAtPath<Texture2D>(IdlePath),
+            blink = AssetDatabase.LoadAssetAtPath<Texture2D>(BlinkPath),
             position = new Vector2(98, 58),
-            size = new Vector2(64, 96),
-            frameCount = 2,
-            framesPerSecond = 3f
+            size = new Vector2(FrameWidth, FrameHeight)
         };
+    }
+
+    internal static PrologueLayer CreateExteriorJade()
+    {
+        PrologueLayer jade = CreateStandingJade();
+        jade.idleTexture = jade.texture;
+        jade.texture = AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath);
+        jade.blink = null;
+        jade.frameCount = WalkFrameCount;
+        jade.framesPerSecond = 8f;
+        return jade;
     }
 
     internal static PrologueLayer CreateShopJade()
@@ -62,7 +75,7 @@ public static class PrologueCutsceneWalkingSetup
         {
             name = "Jade",
             sprite = sprite,
-            position = new Vector2(147, 59),
+            position = new Vector2(147, 60),
             size = sprite.rect.size
         };
     }
@@ -83,15 +96,11 @@ public static class PrologueCutsceneWalkingSetup
         }
     }
 
-    private static void Import(string destination, int width, int height)
+    private static void Import(string path, int width, int height)
     {
-        string source = Source + Path.GetFileName(destination);
-        if (!File.Exists(source)) throw new FileNotFoundException("Missing prepared cutscene sprite", source);
-        Directory.CreateDirectory(Path.GetDirectoryName(destination));
-        if (!File.Exists(destination) || !File.ReadAllBytes(source).SequenceEqual(File.ReadAllBytes(destination)))
-            File.Copy(source, destination, true);
-        AssetDatabase.ImportAsset(destination, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
-        var importer = (TextureImporter)AssetImporter.GetAtPath(destination);
+        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+        if (AssetImporter.GetAtPath(path) is not TextureImporter importer)
+            throw new InvalidOperationException("Missing prologue Jade texture: " + path);
         importer.textureType = TextureImporterType.Default;
         importer.filterMode = FilterMode.Point;
         importer.wrapMode = TextureWrapMode.Clamp;
@@ -102,8 +111,8 @@ public static class PrologueCutsceneWalkingSetup
         importer.alphaIsTransparency = false;
         importer.maxTextureSize = 4096;
         importer.SaveAndReimport();
-        Texture2D image = AssetDatabase.LoadAssetAtPath<Texture2D>(destination);
+        Texture2D image = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         if (image == null || image.width != width || image.height != height)
-            throw new InvalidOperationException("Cutscene walking sprite was resized on import: " + destination);
+            throw new InvalidOperationException("Prologue Jade texture was resized on import: " + path);
     }
 }

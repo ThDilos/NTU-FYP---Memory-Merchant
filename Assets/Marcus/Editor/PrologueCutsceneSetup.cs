@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -11,10 +10,9 @@ using UnityEngine.UI;
 public static class PrologueCutsceneSetup
 {
     private const string Source = "Deliverables/Prologue-Layered-A-2026-11-18";
-    private const string OriginalCharacterSource = "Deliverables/Prologue-Original-Characters-2026-11-19/Sprites";
-    private const string OriginalPrefix = "OriginalCharacters/";
     private const string EdgeSource = "Deliverables/Prologue-Edge-Fix-2026-11-19/Textures";
     private const string EdgePrefix = "StageEdges/";
+    private const string ShopBackgroundPath = "Assets/Marcus/Environment/Memory Shop Rebuilt Background.png";
     private const string TextureRoot = "Assets/Marcus/Cutscenes/Prologue/Textures";
     private const string AnimationRoot = "Assets/Marcus/Cutscenes/Prologue/Animations";
     private const string LibraryPath = "Assets/Marcus/Cutscenes/Resources/Prologue/PrologueCutscenes.asset";
@@ -23,29 +21,12 @@ public static class PrologueCutsceneSetup
     {
         "Backgrounds/courtyard-320x180.png",
         "Backgrounds/shop-exterior-320x180.png",
-        "Backgrounds/shop-interior-320x180.png",
         "Backgrounds/key-closeup-paving-320x180.png",
         EdgePrefix + "courtyard-foreground-overscan-324x180.png",
-        OriginalPrefix + "jade-original.png",
-        OriginalPrefix + "jade-blink-original.png",
-        OriginalPrefix + "jade-receive-original.png",
-        OriginalPrefix + "aunt-original.png",
-        OriginalPrefix + "aunt-blink-original.png",
-        OriginalPrefix + "aunt-offer-original.png",
         EdgePrefix + "aunt-hand-right-170x180.png",
         EdgePrefix + "jade-hand-left-170x180.png",
         "Props/shop-key-32x32.png",
         "Props/memory-machine-320x180.png",
-    };
-
-    private static readonly Dictionary<string, Vector2Int> OriginalSizes = new Dictionary<string, Vector2Int>
-    {
-        { "jade-original.png", new Vector2Int(704, 1056) },
-        { "jade-blink-original.png", new Vector2Int(704, 1056) },
-        { "jade-receive-original.png", new Vector2Int(704, 1056) },
-        { "aunt-original.png", new Vector2Int(672, 1008) },
-        { "aunt-blink-original.png", new Vector2Int(672, 1008) },
-        { "aunt-offer-original.png", new Vector2Int(672, 1008) },
     };
 
     [MenuItem("The Memory Shop/Cutscenes/Rebuild Prologue Assets")]
@@ -86,6 +67,23 @@ public static class PrologueCutsceneSetup
             StepCurve(clip, "ShotRoot/Key", typeof(RectTransform), "m_AnchoredPosition.y",
                 0f, -89f, .55f, -105f, 1.25f, -89f, 1.6f, -89f);
         });
+        AnimationClip enter = Clip("EnterShop", delegate(AnimationClip clip)
+        {
+            // Return from the key close-up to the doorway. Jade steps from the pavement onto the sill.
+            CameraCut(clip, .12f, 5f, -1040f, 390f, 1f, 0f, 0f, 1.8f);
+            StepCurve(clip, "ShotRoot/Key", typeof(RawImage), "m_Color.a",
+                0f, 1f, 0.12f, 0f, 1.8f, 0f);
+            StepCurve(clip, "ShotRoot/Key", typeof(RectTransform), "m_AnchoredPosition.y",
+                0f, -89f, 1.8f, -89f);
+            StepCurve(clip, "ShotRoot/DoorLeaf", typeof(RectTransform), "m_SizeDelta.x",
+                0f, 35f, 0.25f, 33f, 0.375f, 28f, 0.5f, 22f, 0.625f, 15f, 0.75f, 9f, 0.875f, 5f, 1.8f, 5f);
+            Curve(clip, "ShotRoot/Jade", typeof(RectTransform), "m_AnchoredPosition.x",
+                0f, 188f, 0.48f, 188f, 1.45f, 193f, 1.8f, 193f);
+            Curve(clip, "ShotRoot/Jade", typeof(RectTransform), "m_AnchoredPosition.y",
+                0f, -58f, 0.48f, -58f, 1.45f, -41f, 1.8f, -41f);
+            Curve(clip, "ShotRoot/Jade", typeof(RawImage), "m_Color.a",
+                0f, 1f, 1.15f, 1f, 1.65f, 0f, 1.8f, 0f);
+        });
         AnimationClip reveal = Clip("RevealMachine", delegate(AnimationClip clip)
         {
             CameraCut(clip, .45f, 1f, 0f, 0f, 2f, -288f, 72f, 1.2f);
@@ -122,6 +120,8 @@ public static class PrologueCutsceneSetup
                 id = "exterior", background = Texture("shop-exterior-320x180"),
                 layers = new[]
                 {
+                    Layer("Doorway", "shop-door-interior", 204, 63, 35, 67),
+                    Layer("DoorLeaf", "shop-door-leaf", 204, 63, 35, 67),
                     PrologueCutsceneWalkingSetup.CreateExteriorJade(),
                     Layer("Key", "shop-key-32x32", 226, 89, 16, 16, new Color(1f, 1f, 1f, 0f)),
                 },
@@ -129,11 +129,12 @@ public static class PrologueCutsceneSetup
                 {
                     Action("approach", approach, "Jade"),
                     Action("unlock", unlock, interaction: true),
+                    Action("enter", enter, "Jade"),
                 }
             },
             new PrologueShot
             {
-                id = "interior", background = Texture("shop-interior-320x180"),
+                id = "interior", background = LoadTexture(ShopBackgroundPath),
                 layers = new[]
                 {
                     PrologueCutsceneWalkingSetup.CreateShopJade(),
@@ -150,7 +151,7 @@ public static class PrologueCutsceneSetup
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         PrologueBackgroundPolishSetup.Apply();
-        Debug.Log("Prepared five layered prologue shots and six editable animation clips at " + LibraryPath);
+        Debug.Log("Prepared five layered prologue shots and seven editable animation clips at " + LibraryPath);
     }
 
     // Update only the three edge-touching layers and the handover's position
@@ -219,19 +220,16 @@ public static class PrologueCutsceneSetup
     }
 
     // Refresh standing characters without rebuilding the shot layouts or clips.
-    [MenuItem("The Memory Shop/Cutscenes/Use Original Character Resolution")]
+    [MenuItem("The Memory Shop/Cutscenes/Refresh Prologue Character Textures")]
     public static void UseOriginalCharacters()
     {
         PrologueCutsceneLibrary library = AssetDatabase.LoadAssetAtPath<PrologueCutsceneLibrary>(LibraryPath);
         if (library == null || library.shots == null)
             throw new InvalidOperationException("Build the prologue library before upgrading its character textures.");
-        foreach (string name in OriginalSizes.Keys)
-            if (!File.Exists(SourceFile(OriginalPrefix + name)))
-                throw new FileNotFoundException("Missing original-resolution character texture", SourceFile(OriginalPrefix + name));
-
-        Directory.CreateDirectory(ProjectFile(TextureRoot));
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-        foreach (string name in OriginalSizes.Keys) ImportTexture(OriginalPrefix + name);
+        PrologueCutsceneWalkingSetup.PrepareTextures();
+        PrologueLayer standingJade = PrologueCutsceneWalkingSetup.CreateStandingJade();
+        PrologueLayer standingAunt = CreateStandingAunt();
 
         int updated = 0;
         foreach (PrologueShot shot in library.shots)
@@ -242,23 +240,23 @@ public static class PrologueCutsceneSetup
                 if (layer == null) continue;
                 if ((shot.id == "courtyard" || shot.id == "conversation") && layer.name == "Jade")
                 {
-                    layer.texture = Texture("jade-original");
-                    layer.blink = Texture("jade-blink-original");
-                    layer.speakingPose = Texture("jade-receive-original");
+                    layer.texture = standingJade.texture;
+                    layer.blink = standingJade.blink;
+                    layer.speakingPose = standingJade.speakingPose;
                     updated++;
                 }
                 else if ((shot.id == "courtyard" || shot.id == "conversation") && layer.name == "Aunt")
                 {
-                    layer.texture = Texture("aunt-original");
-                    layer.blink = Texture("aunt-blink-original");
-                    layer.speakingPose = Texture("aunt-offer-original");
+                    layer.texture = standingAunt.texture;
+                    layer.blink = standingAunt.blink;
+                    layer.speakingPose = standingAunt.speakingPose;
                     updated++;
                 }
             }
         }
         EditorUtility.SetDirty(library);
         AssetDatabase.SaveAssets();
-        Debug.Log("Upgraded " + updated + " prologue character layers to original-resolution textures; " +
+        Debug.Log("Refreshed " + updated + " prologue character layers; " +
                   "standing shot layouts, camera framing and animation clips were preserved.");
     }
 
@@ -266,9 +264,7 @@ public static class PrologueCutsceneSetup
     {
         if (relative.StartsWith(EdgePrefix, StringComparison.Ordinal))
             return ProjectFile(EdgeSource + "/" + Path.GetFileName(relative));
-        return ProjectFile(relative.StartsWith(OriginalPrefix, StringComparison.Ordinal)
-            ? OriginalCharacterSource + "/" + Path.GetFileName(relative)
-            : Source + "/" + relative);
+        return ProjectFile(Source + "/" + relative);
     }
 
     private static void ImportTexture(string relative)
@@ -281,14 +277,6 @@ public static class PrologueCutsceneSetup
             File.Copy(input, outputFile, true);
         AssetDatabase.ImportAsset(output, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
         ConfigureTexture(output);
-        if (relative.StartsWith(OriginalPrefix, StringComparison.Ordinal))
-        {
-            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(output);
-            Vector2Int expected = OriginalSizes[name];
-            if (texture == null || texture.width != expected.x || texture.height != expected.y)
-                throw new InvalidOperationException("Original character texture was resized on import: " + output +
-                    ". Expected " + expected.x + "x" + expected.y + ".");
-        }
     }
 
     private static string ProjectFile(string relative)
@@ -319,7 +307,11 @@ public static class PrologueCutsceneSetup
 
     private static Texture2D Texture(string name)
     {
-        string path = TextureRoot + "/" + name + ".png";
+        return LoadTexture(TextureRoot + "/" + name + ".png");
+    }
+
+    private static Texture2D LoadTexture(string path)
+    {
         var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         if (texture == null) throw new InvalidOperationException("Imported prologue texture missing: " + path);
         return texture;
@@ -340,14 +332,17 @@ public static class PrologueCutsceneSetup
         return new PrologueLayer { name = name, size = new Vector2(320, 180), color = color };
     }
 
+    private static PrologueLayer CreateStandingAunt()
+    {
+        PrologueLayer aunt = Layer("Aunt", "aunt-prologue-b", 146, 58, 64, 96);
+        aunt.blink = Texture("aunt-prologue-b-blink");
+        return aunt;
+    }
+
     private static PrologueShot Courtyard(string id, Rect crop, AnimationClip photo)
     {
-        PrologueLayer jade = Layer("Jade", "jade-original", 98, 58, 64, 96);
-        jade.blink = Texture("jade-blink-original");
-        jade.speakingPose = Texture("jade-receive-original");
-        PrologueLayer aunt = Layer("Aunt", "aunt-original", 146, 58, 64, 96);
-        aunt.blink = Texture("aunt-blink-original");
-        aunt.speakingPose = Texture("aunt-offer-original");
+        PrologueLayer jade = PrologueCutsceneWalkingSetup.CreateStandingJade();
+        PrologueLayer aunt = CreateStandingAunt();
         PrologueLayer foliage = Layer("Foliage", "courtyard-foreground-overscan-324x180", -2, 0, 324, 180);
         foliage.sway = true;
         return new PrologueShot

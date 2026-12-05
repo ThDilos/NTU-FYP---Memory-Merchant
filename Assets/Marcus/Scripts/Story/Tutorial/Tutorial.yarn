@@ -8,8 +8,7 @@ Jade: I am still in the shop. But it looks slightly different.
 ?: Detecting… beep…beep… Inside practice memory world.
  
 Jade: Who’ s that?!
-<<portrait Character_Image none>>
-Mem(appears): Welcome young memory restorer, I am Mem, your memory assistant.
+Mem: Welcome young memory restorer, I am Mem, your memory assistant.
 
 Mem: What's your name, young memory restorer?
 ->My name is Jade.

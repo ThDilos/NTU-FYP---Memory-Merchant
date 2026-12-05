@@ -18,15 +18,15 @@ public class MemoryEcho : Collectible
         fallbackSprite = UnityEngine.Sprite.Create(Texture2D.whiteTexture,
             new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height),
             new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width / 0.18f);
-    protected EchoReplayVisual CreateReplayVisual(string visualName, Sprite image, float height = 0.38f) =>
-        EchoReplayVisual.Create(transform, echoReplay, image != null ? image : FallbackSprite, visualName, height);
+    protected EchoReplayVisual CreateReplayVisual(string visualName, Sprite image, float height = 0.38f, string poseFolder = null) =>
+        EchoReplayVisual.Create(transform, echoReplay, image != null ? image : FallbackSprite, visualName, height, poseFolder);
 
     protected IEnumerator PlayReplayVisual(EchoReplayVisual visual, Vector3 position,
-        float holdSeconds, Func<bool> blocked, bool goldOutline = false)
+        float holdSeconds, Func<bool> blocked, bool goldOutline = false, Action<float> onAction = null)
     {
         visual.RevealAt(position, goldOutline);
         yield return visual.FadeTo(0.85f, 0.3f, blocked);
-        yield return visual.Hold(holdSeconds, blocked);
+        yield return visual.Hold(holdSeconds, blocked, onAction);
         yield return visual.FadeTo(0f, 0.3f, blocked);
         visual.ResetVisual();
     }

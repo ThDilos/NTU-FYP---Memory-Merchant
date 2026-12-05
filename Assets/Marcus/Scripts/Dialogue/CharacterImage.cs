@@ -17,15 +17,21 @@ public class CharacterImage : DialoguePresenterBase
 
     private LinePresenter linePresenter;
     private Sprite jadePortrait;
+    private Sprite auntPortrait;
+    private Sprite memPortrait;
     private Sprite currentPortrait;
     private Sprite portraitOverride;
     private bool hasPortraitOverride;
+
+    internal bool HasPortrait => currentPortrait != null;
 
     private void Awake()
     {
         if (dialogueRunner == null) dialogueRunner = GetComponentInParent<DialogueRunner>();
         if (dialogueRunner != null) linePresenter = dialogueRunner.GetComponentInChildren<LinePresenter>(true);
-        jadePortrait = FindPortrait("JadeSmile_0") ?? FindPortrait("Jade_0");
+        jadePortrait = FindPortrait("Jade_0") ?? FindPortrait("JadeSmile_0");
+        auntPortrait = FindPortrait("AuntWarm_0");
+        memPortrait = FindPortrait("MemSpeaking_0");
         if (characterImage != null)
         {
             characterImage.preserveAspect = true;
@@ -54,11 +60,21 @@ public class CharacterImage : DialoguePresenterBase
     public override YarnTask RunLineAsync(LocalizedLine line, LineCancellationToken token)
     {
         // Resolve the portrait on each line so the previous speaker's artwork cannot carry over.
-        currentPortrait = isActiveAndEnabled && IsJade(line.CharacterName)
-            ? (hasPortraitOverride ? portraitOverride : jadePortrait) : null;
+        string speaker = SpeakerName(line.CharacterName);
+        Sprite nextPortrait = null;
+        if (isActiveAndEnabled && characterImage != null)
+        {
+            if (string.Equals(speaker, "Jade", StringComparison.OrdinalIgnoreCase)) nextPortrait = jadePortrait;
+            else if (string.Equals(speaker, "Aunt", StringComparison.OrdinalIgnoreCase)) nextPortrait = auntPortrait;
+            else if (string.Equals(speaker, "Mem", StringComparison.OrdinalIgnoreCase)) nextPortrait = memPortrait;
+
+            if (hasPortraitOverride && nextPortrait != null &&
+                (portraitOverride == null || portraitOverride.name.StartsWith(speaker, StringComparison.OrdinalIgnoreCase)))
+                nextPortrait = portraitOverride;
+        }
         hasPortraitOverride = false;
         portraitOverride = null;
-        RefreshPortrait();
+        SetPortrait(nextPortrait);
         return YarnTask.CompletedTask;
     }
 
@@ -74,12 +90,12 @@ public class CharacterImage : DialoguePresenterBase
         return YarnTask.CompletedTask;
     }
 
-    private static bool IsJade(string speaker)
+    private static string SpeakerName(string speaker)
     {
-        if (string.IsNullOrWhiteSpace(speaker)) return false;
+        if (string.IsNullOrWhiteSpace(speaker)) return string.Empty;
         int direction = speaker.IndexOf('(');
         if (direction >= 0) speaker = speaker.Substring(0, direction);
-        return string.Equals(speaker.Trim(), "Jade", StringComparison.OrdinalIgnoreCase);
+        return speaker.Trim();
     }
 
     [YarnCommand("portrait")]
@@ -94,22 +110,32 @@ public class CharacterImage : DialoguePresenterBase
             Debug.LogWarning($"Portrait sprite '{spriteName}' not found in the Portrait list!", this);
             return;
         }
-        // A command can select an expression or hide the portrait for the next Jade line.
+        // A command can select an expression or hide the portrait for the next spoken line.
         portraitOverride = requested;
         hasPortraitOverride = true;
-        if (hide)
-        {
-            currentPortrait = null;
-            RefreshPortrait();
-        }
+        if (hide) SetPortrait(null);
     }
 
     private Sprite FindPortrait(string spriteName)
     {
-        if (characterImages == null) return null;
-        foreach (Sprite sprite in characterImages)
-            if (sprite != null && string.Equals(sprite.name, spriteName, StringComparison.OrdinalIgnoreCase)) return sprite;
-        return null;
+        if (characterImages != null)
+            foreach (Sprite sprite in characterImages)
+                if (sprite != null && string.Equals(sprite.name, spriteName, StringComparison.OrdinalIgnoreCase))
+                    return sprite;
+        return Resources.Load<Sprite>("Prologue/Portraits/" + spriteName);
+    }
+
+    private void SetPortrait(Sprite sprite)
+    {
+        currentPortrait = sprite;
+        if (sprite != null && characterImage != null)
+        {
+            // Aunt's original portraits look left. The text sits to the right of every speaker.
+            bool facesLeft = sprite.name.StartsWith("Aunt", StringComparison.OrdinalIgnoreCase);
+            characterImage.rectTransform.localScale = new Vector3(facesLeft ? -1f : 1f, 1f, 1f);
+        }
+        DialogueBehaviour.AlignLinePanel(linePresenter, HasPortrait);
+        RefreshPortrait();
     }
 
     private void LateUpdate() => RefreshPortrait();
@@ -125,10 +151,9 @@ public class CharacterImage : DialoguePresenterBase
 
     private void ClearPortrait()
     {
-        currentPortrait = null;
         portraitOverride = null;
         hasPortraitOverride = false;
-        RefreshPortrait();
+        SetPortrait(null);
     }
 
     private void OnDisable() => ClearPortrait();

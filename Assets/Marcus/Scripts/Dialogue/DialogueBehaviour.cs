@@ -11,8 +11,12 @@ public class DialogueBehaviour : MonoBehaviour
 {
     internal const float DialogueTextSize = 32f;
     internal static readonly Color DialogueTextColor = new Color(.98f, .95f, .88f);
-    private const float PanelGutter = .1f;
+    private const float RowMargin = .115f;
+    private const float PortraitWidth = 160f;
+    private const float PortraitGap = 16f;
+    private const float PortraitSlot = PortraitWidth + PortraitGap;
     private const float PanelBottom = 18f;
+    private const float PortraitHeight = 215f; // Five times the 43-pixel portrait at the reference resolution.
 
     [Header("Yarn")]
     [SerializeField] private DialogueRunner dialogueRunner;
@@ -260,26 +264,36 @@ public class DialogueBehaviour : MonoBehaviour
             StyleText(prompt, font, DialogueTextSize, TextAlignmentOptions.MidlineLeft);
         }
 
-        RectTransform portrait = dialogueRunner.GetComponentInChildren<CharacterImage>(true)?.characterImage?.rectTransform;
+        CharacterImage presenter = dialogueRunner.GetComponentInChildren<CharacterImage>(true);
+        RectTransform portrait = presenter?.characterImage?.rectTransform;
         if (portrait == null) return;
         portrait.SetParent(linePresenter.transform.parent, false);
-        portrait.anchorMin = Vector2.zero;
-        portrait.anchorMax = new Vector2(PanelGutter, 0f);
+        portrait.anchorMin = portrait.anchorMax = new Vector2(RowMargin, 0f);
         portrait.pivot = new Vector2(.5f, 0f);
-        portrait.offsetMin = new Vector2(8f, PanelBottom);
-        portrait.offsetMax = new Vector2(-8f, 150f);
-        portrait.localScale = Vector3.one;
+        portrait.sizeDelta = new Vector2(PortraitWidth, PortraitHeight);
+        portrait.anchoredPosition = new Vector2(PortraitWidth * .5f, PanelBottom);
         portrait.localRotation = Quaternion.identity;
+        AlignLinePanel(linePresenter, presenter.HasPortrait);
+    }
+
+    internal static void AlignLinePanel(LinePresenter presenter, bool hasPortrait)
+    {
+        if (presenter == null) return;
+        var panel = (RectTransform)presenter.transform;
+        // Centre the portrait and box together. A text-only box centres on its own.
+        Vector2 position = panel.anchoredPosition;
+        position.x = hasPortrait ? PortraitSlot * .5f : 0f;
+        panel.anchoredPosition = position;
     }
 
     private static void StylePanel(Transform panel)
     {
         if (panel is not RectTransform rect) return;
-        rect.anchorMin = new Vector2(PanelGutter, 0f);
-        rect.anchorMax = new Vector2(1f - PanelGutter, 0f);
+        rect.anchorMin = new Vector2(RowMargin, 0f);
+        rect.anchorMax = new Vector2(1f - RowMargin, 0f);
         rect.pivot = new Vector2(.5f, 0f);
         rect.anchoredPosition = new Vector2(0f, PanelBottom);
-        rect.sizeDelta = Vector2.zero;
+        rect.sizeDelta = new Vector2(-PortraitSlot, 0f);
         rect.localScale = Vector3.one;
 
         if (panel.TryGetComponent(out VerticalLayoutGroup layout))

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class TutorialVisualStateController : MonoBehaviour
 {
@@ -27,13 +26,6 @@ public class TutorialVisualStateController : MonoBehaviour
         ResetVisuals();
     }
 
-    void Update()
-    {
-        // Editor reset aid; key 1 is reserved for using the stored Key Echo.
-        if (Keyboard.current != null &&
-            (Keyboard.current.digit6Key.wasPressedThisFrame || Keyboard.current.numpad6Key.wasPressedThisFrame))
-            ResetVisuals();
-    }
     public void OpenCabinet()
     {
 

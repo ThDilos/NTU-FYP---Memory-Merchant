@@ -20,9 +20,14 @@ public sealed class EchoReplayVisual : MonoBehaviour
     private GameEffectAtlas goldGleamAtlas;
     private Materialization materialization;
     private static readonly Vector2[] OutlineOffsets = { Vector2.left, Vector2.right, Vector2.up, Vector2.down };
+    private Sprite[] poses;
+    // Anticipation, reach, contact, and release beats for the two hand-drawn Mum echoes.
+    private static readonly float[] PoseStarts = { 0f, .10f, .22f, .36f, .54f, .75f, .88f };
+    internal static float PoseStart(int index) => PoseStarts[index];
+    internal bool HasPoses => poses != null;
 
     public static EchoReplayVisual Create(Transform owner, GameObject prefab, Sprite sprite,
-        string visualName, float height)
+        string visualName, float height, string poseFolder = null)
     {
         GameObject root = prefab != null ? Instantiate(prefab, owner) : new GameObject(visualName);
         root.name = visualName;
@@ -38,6 +43,16 @@ public sealed class EchoReplayVisual : MonoBehaviour
         EchoReplayVisual result = root.GetComponent<EchoReplayVisual>();
         if (result == null) result = root.AddComponent<EchoReplayVisual>();
         result.Cache();
+        if (prefab == null && poseFolder != null)
+        {
+            Sprite[] frames = Resources.LoadAll<Sprite>(poseFolder);
+            if (frames.Length == PoseStarts.Length)
+            {
+                Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
+                result.poses = frames;
+            }
+            else Debug.LogWarning($"Expected {PoseStarts.Length} echo poses in Resources/{poseFolder}, found {frames.Length}.", owner);
+        }
         result.ResetVisual();
         return result;
     }
@@ -63,6 +78,7 @@ public sealed class EchoReplayVisual : MonoBehaviour
     {
         EndGoldOutline();
         transform.position = worldPosition;
+        if (HasPoses) images[0].sprite = poses[0];
         gameObject.SetActive(true);
         SetAlpha(0f);
         for (int i = 0; i < animators.Length; i++)
@@ -150,7 +166,7 @@ public sealed class EchoReplayVisual : MonoBehaviour
             Bounds bounds = source.sprite.bounds;
             if (materialization == Materialization.RisingSweep)
             {
-                // Sweep from the feet toward the raised hand while the pose stays anchored to the key.
+                // Sweep from the feet up the materializing figure.
                 float rise = Mathf.SmoothStep(0f, 1f, progress);
                 goldGleam.transform.localPosition = bounds.center + new Vector3(
                     bounds.size.x * Mathf.Lerp(-.16f, .26f, rise), bounds.size.y * Mathf.Lerp(-.36f, .33f, rise), 0f);
@@ -172,14 +188,25 @@ public sealed class EchoReplayVisual : MonoBehaviour
         if (goldOutlineRoot != null) goldOutlineRoot.SetActive(false);
     }
 
-    public IEnumerator Hold(float seconds, Func<bool> blocked)
+    public IEnumerator Hold(float seconds, Func<bool> blocked, Action<float> onProgress = null)
     {
         float elapsed = 0f;
+        int pose = 0;
         while (elapsed < Mathf.Max(0f, seconds))
         {
             bool paused = blocked != null && blocked();
             PauseAnimations(paused);
-            if (!paused) elapsed += Time.deltaTime;
+            if (!paused)
+            {
+                elapsed += Time.deltaTime;
+                float progress = Mathf.Clamp01(elapsed / seconds);
+                if (HasPoses)
+                {
+                    while (pose + 1 < poses.Length && progress >= PoseStarts[pose + 1]) pose++;
+                    if (images[0].sprite != poses[pose]) images[0].sprite = poses[pose];
+                }
+                onProgress?.Invoke(progress);
+            }
             yield return null;
         }
     }

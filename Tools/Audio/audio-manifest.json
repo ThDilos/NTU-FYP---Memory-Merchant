@@ -78,6 +78,48 @@
       "channels": 1,
       "peak": 0.4,
       "rms": 0.06272353093997055
+    },
+    {
+      "name": "talk_jade",
+      "seconds": 0.07900226757369615,
+      "channels": 1,
+      "peak": 0.28,
+      "rms": 0.10938449135887689
+    },
+    {
+      "name": "talk_aunt",
+      "seconds": 0.08700680272108843,
+      "channels": 1,
+      "peak": 0.28,
+      "rms": 0.09123141517197303
+    },
+    {
+      "name": "talk_mem",
+      "seconds": 0.07600907029478458,
+      "channels": 1,
+      "peak": 0.27,
+      "rms": 0.09079244701610029
+    },
+    {
+      "name": "talk_neutral",
+      "seconds": 0.08401360544217687,
+      "channels": 1,
+      "peak": 0.28,
+      "rms": 0.10165220196269693
+    },
+    {
+      "name": "camera_shutter",
+      "seconds": 0.17201814058956916,
+      "channels": 1,
+      "peak": 0.65,
+      "rms": 0.07071047895537212
+    },
+    {
+      "name": "key_turn",
+      "seconds": 0.28201814058956914,
+      "channels": 1,
+      "peak": 0.62,
+      "rms": 0.09472471858225714
     }
   ]
 }

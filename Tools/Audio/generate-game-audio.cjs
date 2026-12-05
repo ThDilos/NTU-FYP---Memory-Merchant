@@ -99,5 +99,70 @@ for(let i=0;i<2;i++) {
 report.push(effect('interact',.21,t=>Math.exp(-t/.038)*(.65*Math.sin(tau*330*t)+.3*Math.sin(tau*660*t))+(t<.04?0:.35*Math.exp(-(t-.04)/.045)*Math.sin(tau*880*(t-.04))),.43));
 report.push(effect('collect',.48,t=>[0,.08,.16].reduce((v,at,i)=>{const x=t-at;return x<0?v:v+.5*Math.exp(-x/.085)*Math.sin(tau*[660,880,1108.7][i]*x);},0),.48));
 report.push(effect('place',.12,t=>Math.exp(-t/.022)*(.5*Math.sin(tau*440*t)+.3*noise()),.4));
+// A few harmonics through two moving vowel resonances give each syllable a small mouth-like sound.
+function talk(name, duration, pitch, openVowel, secondFormant) {
+  let phase = 0;
+  return effect(name, duration, t => {
+    const u = t / duration;
+    const opening = Math.sin(Math.PI * u);
+    // Lift into the vowel, then settle gently above the starting note.
+    const rise = Math.sin(.5 * Math.PI * Math.min(1, u / .62)) ** 2;
+    const fall = Math.max(0, (u - .62) / .38);
+    const semitones = -.9 + 2 * rise - .65 * fall * fall;
+    const frequency = pitch * 2 ** (semitones / 12);
+    phase += tau * frequency / rate;
+    const first = openVowel * (.73 + .27 * opening);
+    const second = secondFormant * (.91 + .09 * opening);
+    let voice = .42 * Math.sin(phase);
+    for (let harmonic = 2; harmonic <= 9; harmonic++) {
+      const partial = harmonic * frequency;
+      const low = Math.exp(-.5 * ((partial - first) / 155) ** 2);
+      const high = Math.exp(-.5 * ((partial - second) / 220) ** 2);
+      voice += (.66 * low + .36 * high) / Math.sqrt(harmonic) * Math.sin(phase * harmonic);
+    }
+    const attack = .5 - .5 * Math.cos(Math.PI * Math.min(1, t / .009));
+    const release = .5 - .5 * Math.cos(Math.PI * Math.min(1, (duration - t) / .026));
+    return voice * attack * release * Math.exp(-1.12 * u);
+  }, .28);
+}
+report.push(talk('talk_jade', .079, 332, 690, 1740));
+report.push(talk('talk_aunt', .087, 264, 580, 1220));
+// A muted, hollow tap for Mem. The short knock dies away before the rounded body.
+let tapNoise = 0;
+report.push(effect('talk_mem', .076, t => {
+  const phase = tau * 312 * t;
+  const body = Math.sin(phase) + .22 * Math.sin(3 * phase) * Math.exp(-t / .018);
+  tapNoise += .15 * (noise() - tapNoise);
+  const knock = (.29 * Math.sin(tau * 493 * t) + .25 * tapNoise) * Math.exp(-t / .006);
+  const attack = .5 - .5 * Math.cos(Math.PI * Math.min(1, t / .004));
+  return attack * (body * Math.exp(-t / .031) + knock);
+}, .27));
+report.push(talk('talk_neutral', .084, 284, 610, 1480));
+// Mechanical foley: two shutter curtains and the spring return; then a brass key and latch.
+function strike(t, at, decay) {
+  const age = t - at;
+  return age <= 0 ? 0 : Math.min(1, age / .0014) * Math.exp(-age / decay);
+}
+let shutterLow = 0, shutterBody = 0;
+report.push(effect('camera_shutter', .172, t => {
+  shutterLow += .36 * (noise() - shutterLow);
+  shutterBody += .055 * (shutterLow - shutterBody);
+  const snap = strike(t, 0, .014) + .23 * strike(t, .020, .005) + .75 * strike(t, .064, .012);
+  const curtain = 1.5 * (shutterLow - shutterBody) + .15 * Math.sin(tau * 1280 * t);
+  const spring = .18 * strike(t, .068, .023) * Math.sin(tau * 435 * t);
+  return snap * curtain + spring;
+}, .65));
+
+let keyLow = 0, keyBody = 0;
+report.push(effect('key_turn', .282, t => {
+  keyLow += .25 * (noise() - keyLow);
+  keyBody += .045 * (keyLow - keyBody);
+  const pins = .58 * strike(t, 0, .015) + .36 * strike(t, .032, .012) + .26 * strike(t, .057, .010);
+  const brass = Math.sin(tau * 1385 * t) + .32 * Math.sin(tau * 2240 * t);
+  const scrape = Math.sin(Math.PI * Math.min(1, t / .135)) ** 2;
+  const latch = strike(t, .130, .030);
+  const catchBody = .42 * Math.sin(tau * 285 * t) + .16 * Math.sin(tau * 585 * t);
+  return pins * (.48 * brass + keyLow) + .53 * scrape * (keyLow - keyBody) + latch * (catchBody + .75 * keyLow);
+}, .62));
 fs.writeFileSync(path.join(__dirname,'audio-manifest.json'),JSON.stringify({sampleRate:rate,provenance:'Original procedural composition and synthesis. No third-party samples.',assets:report},null,2)+'\n');
 console.log(report.map(x=>`${x.name}: ${x.seconds.toFixed(3)}s, ${x.channels}ch, RMS ${x.rms.toFixed(4)}`).join('\n'));
