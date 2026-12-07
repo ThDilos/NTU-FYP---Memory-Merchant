@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 
 public class StartMenuController : MonoBehaviour
 {
+    [Header("Panel Object Ref")]
     public GameObject settingsPanel;
     public GameObject archivesPanel;
 
@@ -14,33 +15,31 @@ public class StartMenuController : MonoBehaviour
     [SerializeField] private Button continueButton;
     [SerializeField] private TMP_Text continueLabel;
     [SerializeField] private TMP_Text continueStatus;
+
     [Header("Archives")]
+    [SerializeField] private Button tutorialReplayButton;
     [SerializeField] private TMP_Text archivesStatus;
     [SerializeField] private TMP_Text archivesSubtitle;
-    [SerializeField] private Button tutorialReplayButton;
 
     [Header("Settings Controls")]
     [SerializeField] private Slider masterVolumeSlider;
     [SerializeField] private TMP_Text masterVolumeValue;
     [SerializeField] private Toggle fullscreenToggle;
 
-    private const string MasterVolumeKey = "MemoryMerchant.MasterVolume";
-    private const string FullscreenKey = "MemoryMerchant.Fullscreen";
-    private GameObject activePanel;
-    private GameObject previousSelection;
-
     [Header("Legacy Prologue Panel")]
     [SerializeField] private GameObject prologuePanel;
+    
+    // Runtime vars
+    private const string MasterVolumeKey = "MemoryMerchant.MasterVolume";
+    private const string FullscreenKey = "MemoryMerchant.Fullscreen";
+    private GameObject activePanel; // Track which panel is opened in current screen
     private bool shopLoading;
 
     private void Awake()
     {
-        if (prologuePanel != null)
-            prologuePanel.SetActive(false);
-        if (settingsPanel != null)
-            settingsPanel.SetActive(false);
-        if (archivesPanel != null)
-            archivesPanel.SetActive(false);
+        if (prologuePanel != null) prologuePanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (archivesPanel != null) archivesPanel.SetActive(false);
 
         RefreshContinue();
         RefreshArchives();
@@ -55,6 +54,9 @@ public class StartMenuController : MonoBehaviour
     {
         if (TutorialRewardBridge.ConsumeArchiveReturn()) OpenArchives();
     }
+
+    // Archive only made to support Tutorial.
+    // Need a change in the future when more levels added
     private void RefreshArchives()
     {
         bool unlocked = TutorialProgressSave.HasValidSave;
@@ -74,36 +76,16 @@ public class StartMenuController : MonoBehaviour
 
     private void SynchronizeSettingsControls()
     {
-        if (masterVolumeSlider != null)
-            masterVolumeSlider.SetValueWithoutNotify(AudioListener.volume);
-        if (masterVolumeValue != null)
-            masterVolumeValue.text = Mathf.RoundToInt(AudioListener.volume * 100f) + "%";
-        if (fullscreenToggle != null)
-            fullscreenToggle.SetIsOnWithoutNotify(Screen.fullScreen);
+        if (masterVolumeSlider != null) masterVolumeSlider.SetValueWithoutNotify(AudioListener.volume);
+        if (masterVolumeValue != null) masterVolumeValue.text = Mathf.RoundToInt(AudioListener.volume * 100f) + "%";
+        if (fullscreenToggle != null) fullscreenToggle.SetIsOnWithoutNotify(Screen.fullScreen);
     }
     private void RefreshContinue()
     {
         bool hasSave = TutorialProgressSave.HasValidSave;
         if (continueButton != null) continueButton.interactable = hasSave;
-        if (continueStatus != null)
-        {
-            continueStatus.text = hasSave ? "" : "No saved game yet.";
-            continueStatus.gameObject.SetActive(!hasSave);
-        }
-        if (continueLabel != null)
-        {
-            continueLabel.enableAutoSizing = false;
-            continueLabel.fontSize = hasSave ? 36f : 32f;
-            continueLabel.fontStyle = FontStyles.Bold;
-            continueLabel.alignment = TextAlignmentOptions.Midline;
-            RectTransform labelRect = continueLabel.rectTransform;
-            labelRect.pivot = new Vector2(0.5f, 0.5f);
-            labelRect.anchorMin = hasSave ? Vector2.zero : new Vector2(0.5f, 0.5f);
-            labelRect.anchorMax = hasSave ? Vector2.one : new Vector2(0.5f, 0.5f);
-            labelRect.anchoredPosition = new Vector2(0f, hasSave ? 0f : 16f);
-            labelRect.sizeDelta = hasSave ? Vector2.zero : new Vector2(440f, 38f);
-            continueLabel.margin = hasSave ? new Vector4(12f, 8f, 12f, 8f) : Vector4.zero;
-        }
+        if (continueStatus != null) continueStatus.gameObject.SetActive(!hasSave);
+        if (continueLabel != null) continueLabel.fontSize = hasSave ? 36f : 32f;
     }
 
     private void Update()
@@ -174,21 +156,19 @@ public class StartMenuController : MonoBehaviour
 
     public void OpenSettings()
     {
-        if (shopLoading || activePanel != null)
-            return;
+        if (shopLoading || activePanel != null) return;
         SynchronizeSettingsControls();
         OpenPanel(settingsPanel);
     }
 
     private void OpenPanel(GameObject panel)
     {
-        if (panel == null || shopLoading || activePanel != null)
-            return;
+        if (panel == null || shopLoading || activePanel != null) return;
 
-        previousSelection = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
         activePanel = panel;
-        panel.transform.SetAsLastSibling();
         panel.SetActive(true);
+
+        // What is the EventSystem for?
         if (EventSystem.current != null)
         {
             EventSystem.current.SetSelectedGameObject(null);
@@ -205,9 +185,6 @@ public class StartMenuController : MonoBehaviour
         PlayerPrefs.Save();
         activePanel.SetActive(false);
         activePanel = null;
-        if (EventSystem.current != null)
-            EventSystem.current.SetSelectedGameObject(previousSelection);
-        previousSelection = null;
     }
 
     public void SetMasterVolume(float volume)
@@ -231,8 +208,7 @@ public class StartMenuController : MonoBehaviour
 
     private void OnApplicationPause(bool paused)
     {
-        if (paused)
-            PlayerPrefs.Save();
+        if (paused) PlayerPrefs.Save();
     }
 
     public void ExitGame()
@@ -240,6 +216,7 @@ public class StartMenuController : MonoBehaviour
         if (shopLoading || activePanel != null)
             return;
         PlayerPrefs.Save();
+// Quit Playmode in Unity Editor, close application on Build
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

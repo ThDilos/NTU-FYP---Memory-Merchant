@@ -18,6 +18,6 @@ public class Collectible : Interactible
 
     public virtual void OnCollect()
     {
-        Debug.Log($"[Collectible] Collected {displayName}");
+        Debug.Log($"[Collectible] Collected {(displayName.Length > 0 ? displayName : gameObject.name)}");
     }
 }
