@@ -10,8 +10,6 @@ using UnityEngine.UI;
 public static class PrologueCutsceneSetup
 {
     private const string Source = "Deliverables/Prologue-Layered-A-2026-11-18";
-    private const string EdgeSource = "Deliverables/Prologue-Edge-Fix-2026-11-19/Textures";
-    private const string EdgePrefix = "StageEdges/";
     private const string ShopBackgroundPath = "Assets/Marcus/Environment/Memory Shop Rebuilt Background.png";
     private const string TextureRoot = "Assets/Marcus/Cutscenes/Prologue/Textures";
     private const string AnimationRoot = "Assets/Marcus/Cutscenes/Prologue/Animations";
@@ -22,9 +20,6 @@ public static class PrologueCutsceneSetup
         "Backgrounds/courtyard-320x180.png",
         "Backgrounds/shop-exterior-320x180.png",
         "Backgrounds/key-closeup-paving-320x180.png",
-        EdgePrefix + "courtyard-foreground-overscan-324x180.png",
-        EdgePrefix + "aunt-hand-right-170x180.png",
-        EdgePrefix + "jade-hand-left-170x180.png",
         "Props/shop-key-32x32.png",
         "Props/memory-machine-320x180.png",
     };
@@ -67,6 +62,8 @@ public static class PrologueCutsceneSetup
             StepCurve(clip, "ShotRoot/Key", typeof(RectTransform), "m_AnchoredPosition.y",
                 0f, -89f, .55f, -105f, 1.25f, -89f, 1.6f, -89f);
         });
+        const float enterWalkStart = .48f;
+        const float enterWalkEnd = 1.45f;
         AnimationClip enter = Clip("EnterShop", delegate(AnimationClip clip)
         {
             // Return from the key close-up to the doorway. Jade steps from the pavement onto the sill.
@@ -78,9 +75,9 @@ public static class PrologueCutsceneSetup
             StepCurve(clip, "ShotRoot/DoorLeaf", typeof(RectTransform), "m_SizeDelta.x",
                 0f, 35f, 0.25f, 33f, 0.375f, 28f, 0.5f, 22f, 0.625f, 15f, 0.75f, 9f, 0.875f, 5f, 1.8f, 5f);
             Curve(clip, "ShotRoot/Jade", typeof(RectTransform), "m_AnchoredPosition.x",
-                0f, 188f, 0.48f, 188f, 1.45f, 193f, 1.8f, 193f);
+                0f, 188f, enterWalkStart, 188f, enterWalkEnd, 193f, 1.8f, 193f);
             Curve(clip, "ShotRoot/Jade", typeof(RectTransform), "m_AnchoredPosition.y",
-                0f, -58f, 0.48f, -58f, 1.45f, -41f, 1.8f, -41f);
+                0f, -58f, enterWalkStart, -58f, enterWalkEnd, -41f, 1.8f, -41f);
             Curve(clip, "ShotRoot/Jade", typeof(RawImage), "m_Color.a",
                 0f, 1f, 1.15f, 1f, 1.65f, 0f, 1.8f, 0f);
         });
@@ -129,7 +126,11 @@ public static class PrologueCutsceneSetup
                 {
                     Action("approach", approach, "Jade"),
                     Action("unlock", unlock, interaction: true),
-                    Action("enter", enter, "Jade"),
+                    new PrologueAction
+                    {
+                        id = "enter", clip = enter, walkingLayer = "Jade",
+                        walkingStartTime = enterWalkStart, walkingEndTime = enterWalkEnd
+                    },
                 }
             },
             new PrologueShot
@@ -162,12 +163,9 @@ public static class PrologueCutsceneSetup
         PrologueCutsceneLibrary library = AssetDatabase.LoadAssetAtPath<PrologueCutsceneLibrary>(LibraryPath);
         if (library == null || library.shots == null)
             throw new InvalidOperationException("Build the prologue library before fixing its stage edges.");
-        foreach (string relative in SourceTextures.Where(path => path.StartsWith(EdgePrefix, StringComparison.Ordinal)))
-        {
-            if (!File.Exists(SourceFile(relative)))
-                throw new FileNotFoundException("Missing prepared edge-extruded prologue texture", SourceFile(relative));
-            ImportTexture(relative);
-        }
+        Texture2D foliage = Texture(PrologueBackgroundPolishSetup.FoliageTextureName);
+        Texture2D auntHand = Texture("aunt-hand-right-170x180");
+        Texture2D jadeHand = Texture("jade-hand-left-170x180");
         AnimationClip handover = HandoverClip();
         foreach (PrologueShot shot in library.shots)
         {
@@ -177,19 +175,19 @@ public static class PrologueCutsceneSetup
                 if (layer == null) continue;
                 if ((shot.id == "courtyard" || shot.id == "conversation") && layer.name == "Foliage")
                 {
-                    layer.texture = Texture("courtyard-foreground-overscan-324x180");
+                    layer.texture = foliage;
                     layer.position = new Vector2(-2, 0);
                     layer.size = new Vector2(324, 180);
                 }
                 else if (shot.id == "handover" && layer.name == "AuntHand")
                 {
-                    layer.texture = Texture("aunt-hand-right-170x180");
+                    layer.texture = auntHand;
                     layer.position = new Vector2(160, 0);
                     layer.size = new Vector2(170, 180);
                 }
                 else if (shot.id == "handover" && layer.name == "JadeHand")
                 {
-                    layer.texture = Texture("jade-hand-left-170x180");
+                    layer.texture = jadeHand;
                     layer.position = new Vector2(-10, 0);
                     layer.size = new Vector2(170, 180);
                 }
@@ -262,8 +260,6 @@ public static class PrologueCutsceneSetup
 
     private static string SourceFile(string relative)
     {
-        if (relative.StartsWith(EdgePrefix, StringComparison.Ordinal))
-            return ProjectFile(EdgeSource + "/" + Path.GetFileName(relative));
         return ProjectFile(Source + "/" + relative);
     }
 
@@ -343,7 +339,7 @@ public static class PrologueCutsceneSetup
     {
         PrologueLayer jade = PrologueCutsceneWalkingSetup.CreateStandingJade();
         PrologueLayer aunt = CreateStandingAunt();
-        PrologueLayer foliage = Layer("Foliage", "courtyard-foreground-overscan-324x180", -2, 0, 324, 180);
+        PrologueLayer foliage = Layer("Foliage", PrologueBackgroundPolishSetup.FoliageTextureName, -2, 0, 324, 180);
         foliage.sway = true;
         return new PrologueShot
         {

@@ -288,8 +288,16 @@ public class TutorialMemoryCompletionController : MonoBehaviour
         Rect window = canvas.pixelRect;
         Texture texture = familyPrint.texture;
         float multiple = Mathf.Floor(Mathf.Min(window.height * .52f / texture.height, window.width * .64f / texture.width));
-        Vector2 size = new Vector2(texture.width, texture.height) * (Mathf.Max(1f, multiple) / canvas.scaleFactor);
-        if (familyPrint.rectTransform.sizeDelta != size) familyPrint.rectTransform.sizeDelta = size;
+        Vector2 pixelSize = new Vector2(texture.width, texture.height) * Mathf.Max(1f, multiple);
+        RectTransform photo = familyPrint.rectTransform;
+        Vector2 size = pixelSize / canvas.scaleFactor;
+        if (photo.sizeDelta != size) photo.sizeDelta = size;
+
+        // The proportional anchor can put an integer-sized image between screen pixels.
+        Vector2 origin = window.position + Vector2.Scale(window.size, photo.anchorMin) - Vector2.Scale(pixelSize, photo.pivot);
+        Vector2 snappedOrigin = new Vector2(Mathf.Round(origin.x), Mathf.Round(origin.y));
+        Vector2 offset = (snappedOrigin - origin) / canvas.scaleFactor;
+        if (photo.anchoredPosition != offset) photo.anchoredPosition = offset;
     }
 
     private void FadeFamilyPhotograph()

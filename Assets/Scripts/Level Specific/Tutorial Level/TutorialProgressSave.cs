@@ -15,6 +15,7 @@ public static class TutorialProgressSave
         public int echoCapacity = 1;
         public bool dualEchoReplay;
         public int[] items = new int[4];
+        public Customer01ShopStage customer01ShopStage;
     }
     public static bool HasValidSave => TryLoad(out _);
     public static bool TryLoad(out Record record)
@@ -37,6 +38,9 @@ public static class TutorialProgressSave
                 (loaded.dualEchoReplay && loaded.echoCapacity < 2)) return false;
             foreach (int quantity in loaded.items)
                 if (quantity < 0 || quantity > ShopCatalogue.ItemLimit) return false;
+            if (loaded.customer01ShopStage < Customer01ShopStage.ReadyToOpen ||
+                loaded.customer01ShopStage > Customer01ShopStage.RingReady)
+                loaded.customer01ShopStage = Customer01ShopStage.ReadyToOpen;
             loaded.version = 2;
             record = loaded;
             return true;

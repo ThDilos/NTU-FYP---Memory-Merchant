@@ -12,6 +12,8 @@ public class ProgressDIalogueManager : MonoBehaviour
     private string queuedNode;
     private bool playingReturnDialogue;
     private bool awaitingUpgrade;
+    internal bool HasPendingReturnDialogue => shopUI == null || awaitingUpgrade ||
+        playingReturnDialogue || !string.IsNullOrEmpty(queuedNode);
 
     private readonly Dictionary<string, string> returnDialogueNodes =
         new Dictionary<string, string>()

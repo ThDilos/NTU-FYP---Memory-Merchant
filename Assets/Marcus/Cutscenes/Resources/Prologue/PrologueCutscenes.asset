@@ -24,7 +24,7 @@ MonoBehaviour:
     layers:
     - name: CrowdLeft
       characterId: 
-      texture: {fileID: 2800000, guid: cf9f772003495cd44944e7e717285c13, type: 3}
+      texture: {fileID: 2800000, guid: 5d0fa4e809174f28b2f8880d53411acf, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
       blink: {fileID: 0}
@@ -37,7 +37,7 @@ MonoBehaviour:
       sway: 0
     - name: CrowdRight
       characterId: 
-      texture: {fileID: 2800000, guid: 1b8c45d2d71a0be4da3041ec53b711ea, type: 3}
+      texture: {fileID: 2800000, guid: 90f27304526c490dac9dad3bed2440fe, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
       blink: {fileID: 0}
@@ -76,7 +76,7 @@ MonoBehaviour:
       sway: 0
     - name: Foliage
       characterId: 
-      texture: {fileID: 2800000, guid: 166733786551b3347b1909558e27b0e2, type: 3}
+      texture: {fileID: 2800000, guid: a13537f6cfe74e08b33aa32578220505, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
       blink: {fileID: 0}
@@ -116,7 +116,7 @@ MonoBehaviour:
     layers:
     - name: CrowdLeft
       characterId: 
-      texture: {fileID: 2800000, guid: cf9f772003495cd44944e7e717285c13, type: 3}
+      texture: {fileID: 2800000, guid: 5d0fa4e809174f28b2f8880d53411acf, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
       blink: {fileID: 0}
@@ -129,7 +129,7 @@ MonoBehaviour:
       sway: 0
     - name: CrowdRight
       characterId: 
-      texture: {fileID: 2800000, guid: 1b8c45d2d71a0be4da3041ec53b711ea, type: 3}
+      texture: {fileID: 2800000, guid: 90f27304526c490dac9dad3bed2440fe, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
       blink: {fileID: 0}
@@ -168,7 +168,7 @@ MonoBehaviour:
       sway: 0
     - name: Foliage
       characterId: 
-      texture: {fileID: 2800000, guid: 166733786551b3347b1909558e27b0e2, type: 3}
+      texture: {fileID: 2800000, guid: a13537f6cfe74e08b33aa32578220505, type: 3}
       sprite: {fileID: 0}
       idleTexture: {fileID: 0}
       blink: {fileID: 0}
@@ -336,6 +336,8 @@ MonoBehaviour:
     - id: enter
       clip: {fileID: 7400000, guid: d8292e90b100969418cc9b6f65b535bb, type: 2}
       walkingLayer: Jade
+      walkingStartTime: 0.48
+      walkingEndTime: 1.45
       interactionCue: 0
   - id: interior
     background: {fileID: 2800000, guid: 81b3becd917d4455b0129e662aa9185b, type: 3}
