@@ -1,0 +1,158 @@
+﻿title: story1_script
+---
+*A few days later...*
+*Ring Ring! An old lady entered the shop.* 
+<<declare $Trust = 0>>
+-> Walk up to her
+	<<set $Trust += 1>>
+	Jade: Welcome to the memory shop, how may I help you?
+-> Wait for her
+	After a while, she approaches Jade.
+Old lady: erm…
+Old lady: Are you the owner of this shop?
+Jade: Yes, my name is Jade. We just recently reopened the memory shop.
+Old lady: I… I think I need to do something here. But I can’t remember.
+Jade: It’s okay. You can take your time.
+-> Offer her a drink
+    <<set $Trust += 1>>
+	Jade: Maybe a warm glass of water would help
+	Old Lady: Thank you.
+-> Talk to her about something
+	Jade: What brings you here today?
+	Old lady: …
+
+Old lady: My name is Melati. My daughter recently saw this shop reopened.
+Melati: I used to be a customer here, but the memory shop suddenly closed 10 years ago.
+-> Wait for her to finish
+    <<set $Trust += 1>>
+	Melati: I told my daughter to tell me when this shop reopened. I was so happy that the memory shop reopened.
+	Melati: You see I had something very important to do.
+-> Ask her about your parents.
+	<<set $Trust -= 1>>
+	Jade: Do you know my parents, the previous owner?
+	Melati( a bit startled): I don’t know. I don’t remember.
+	Melati: Oh no, where do I start again.
+	-> Despite your disappointment, you comforted her.
+		Jade: 
+<<if $Trust > 1>>
+    Melati: I have this ring that has been with me for years...
+<<else>>
+    Melati: I... I don't know where to begin.
+<<endif>>
+Melati: I have this ring that have been with me for years, but I don’t remember where it came from.
+My heart tells me that it is something that is important but I just can’t remember.
+I must be getting old
+Mem: Looks like we can help.
+Jade: we can? Wait why are you are out here.
+Mem:no worries others cannot see me unless they have interested with the memory machine. 
+Jade: Maybe I can help you.
+Melati: You can?
+-> make up something on the spot
+	We have a very cool machine that can examine antiques. Ya
+-> try to convince her
+	I am a history major, maybe I can help you take a look. This actually looks pretty old.
+Melati: Then please help me.
+Jade: I will
+===
+
+
+
+title: batik_prints
+---
+Men: wow, these fabrics look so beautiful. Are you the one who created them?
+Lady(bashful): er… yes. Thank you for the compliment. It is rare for someone like you, a Chinese, to be interested in these.
+Men: beautiful things are always appreciated regardless of race and culture. I loved the vibrant colours paired with the floral patterns.
+Men: Oops, I forgot to introduce myself. I am Lim Seng. What about you?
+Lady: My name is ,you may just call me.
+Lim Seng: I was looking around for something to give my mother back home in China.
+Lim Seng: This kind of fabric is different from what is commonly found in Chinatown. I am sure my mother would be happy to receive such a beautiful gift .
+Lim Seng: May I know what it is called?
+Lady: This is called Batik, a pattern cloth created by using wax and dye. We use wax to draw the patterns and then dye the fabric.
+Lady: emm… would you like to try making one?
+Lim Seng: Me? Make one
+Lady: I think it would make an amazing gift for your mother also.
+Lim Seng: This sounds good. Thank you.
+
+Lady: Using the canting, we first get some hot wax. Be careful to not burn yourself.
+Lady: Then quickly trace over the sketches you have made on the fabrics.
+Lim Seng: This is hard to control
+Lady: You will become better with more practice.
+Lady: We then let it set for the wax to cool down.
+Lady: Eh. What kind of pattern are you drawing?
+Lim Seng: Oh this. This is a pattern that is common in Chinese. It has looks like a flower with four petals, persimmon, symbolizing prosperity and harmony.
+Lim Seng: it is quite a popular pattern in China as persimmon in Chinese sounds like prosperity.
+Lim Seng: In fact, the dishes we eat during Chinese New Year are because the ingredients sound like prosperity, fortune and etc.
+lady: That’ s interesting 
+
+===
+
+title: Noticeboard
+---
+Be careful of hot wax
+When the sun comes down 
+Behind the workshop  
+Workshop timing: 10am to 7pm
+
+Behind the workshop:
+Lim Seng: I want to thank you for your help. My mother is very happy with the gift
+Lady: I am glad she likes it
+Lim Seng: anyway, this is a gift for you.
+By the way, would you… 
+Lady: hmm
+Lim Seng: would you go out with me
+
+Newspaper
+We want a better future for Malays in Singapore. We need to fight for our community 
+
+Bandage 
+Lady’s brother: Urgh..
+Lady: oh my god, what happened? Why is there so much blood
+Brother: We… we got ambushed… by the Chinese
+Father: Today was supposedly a celebration for . All of a sudden, the fight started and the Chinese…
+Brother: Some of them… blocked the roads… Luckily I managed to make it out
+Lady: we need to stop the bleeding quickly
+Father: Those Chinese, they cannot be reasoned with..
+Lady: Father… not all Chinese are like this
+Father: Maybe that’s just an act to lower your defence. You should cut off all your relationships with any of them
+Lady: But…
+Father: You think I do not know about that Chinese man
+
+Diary 
+7 May. Today a rare person came to the batik workshop. He is called Lim Seng and wants to buy his mother a batik fabric
+10 May. I started to teach him batik and he introduced some interesting culture practices for the Chinese
+15 May. The batik printing came out beautifully. I am sure his mother will like it a lot
+20 June. Lim Seng said his mother liked the fabric. Then, he asked me out. What should I do?
+21 July. A riot had broken out between the Malays and Chinese. Distrust is worsening.
+
+
+Letter/ note
+
+Lady:Lim Seng, I think we should step away for a while and reconsider our relationship. With things going on, I really don’t know how and what we can do. We are different. Nothing’s going to work out.
+
+Male mc side
+
+Lim Seng: My dear brother, you are home early today.
+Brother: school ended early today. Before we left, the teachers had a grim expression. They told us best to have someone fetch us.
+Some noise outside
+Father: Lim Seng and Lim Yan, these few days stay at home. Don’t go outside.
+Lim Seng: Father, did something happened?
+Father: a fight had broken out at Geylang there and it looks like it is going to worse than the previous few fights.
+Lim Seng: Our people are fighting the Malays again?
+Father: In such a tense situation, anything can spark a fight. Remember not to go out.
+
+Medicine
+Knock knock 
+Lady: Why are you here?Don't you know how dangerous it is
+Lim Seng: I know I know, I will make it quick. Just come to this place in this note
+Also, this medicine is for your brother.
+Finally, I will not give up.
+Note: some location 10 am
+
+Blockade
+Curfew
+No one is allowed to be outside from 10pm to 6pm. Anyone caught will be arrested.
+
+Radio
+Lee Kuan Yew: We are going to have a multi-racial nation in Singapore. We will set the example. This is not a Malay nation; this is not a Chinese nation; this is not an Indian nation. Everybody will have his place: equal; language, culture, religion.
+Lee Kuan Yew, 9 August 1965
+===
