@@ -37,8 +37,11 @@ public class ShopUIController : MonoBehaviour
     [SerializeField] private SpriteRenderer machineVisual;
     private bool sceneLoading;
     private DialogueRunner dialogueRunner;
+    private string customerObjective;
 
-    public bool IsShopInputBlocked => sceneLoading ||
+    internal bool CustomerCutsceneActive { get; set; }
+
+    public bool IsShopInputBlocked => sceneLoading || CustomerCutsceneActive ||
         (settingsPanel != null && settingsPanel.activeSelf) ||
         (manualPanel != null && manualPanel.activeSelf) ||
         (upgradesPanel != null && upgradesPanel.activeSelf);
@@ -110,7 +113,7 @@ public class ShopUIController : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || sceneLoading)
+        if (keyboard == null || sceneLoading || CustomerCutsceneActive)
             return;
         if (keyboard.escapeKey.wasPressedThisFrame)
             ClosePanels();
@@ -122,7 +125,7 @@ public class ShopUIController : MonoBehaviour
 
     public void ToggleSettings()
     {
-        if (sceneLoading || settingsPanel == null)
+        if (sceneLoading || CustomerCutsceneActive || settingsPanel == null)
             return;
         bool open = !settingsPanel.activeSelf;
         ClosePanels();
@@ -136,7 +139,7 @@ public class ShopUIController : MonoBehaviour
 
     public void ToggleManual()
     {
-        if (sceneLoading || tutorialUI == null)
+        if (sceneLoading || CustomerCutsceneActive || tutorialUI == null)
             return;
         PlayerPrefs.Save();
         CloseUpgrades();
@@ -145,7 +148,7 @@ public class ShopUIController : MonoBehaviour
 
     public void OpenUpgrades()
     {
-        if (!TutorialRewardBridge.TutorialCompleted || sceneLoading || upgradesPanel == null || upgradesPanel.activeSelf ||
+        if (!TutorialRewardBridge.TutorialCompleted || sceneLoading || CustomerCutsceneActive || upgradesPanel == null || upgradesPanel.activeSelf ||
             (dialogueRunner != null && dialogueRunner.IsDialogueRunning)) return;
         ClosePanels();
         upgradesPause.Capture(null);
@@ -201,6 +204,13 @@ public class ShopUIController : MonoBehaviour
         RefreshHUD();
     }
 
+    internal void SetCustomerObjective(string text)
+    {
+        if (customerObjective == text) return;
+        customerObjective = text;
+        RefreshHUD();
+    }
+
     public void SetCoins(int value)
     {
         coins = Mathf.Max(0, value);
@@ -218,7 +228,7 @@ public class ShopUIController : MonoBehaviour
         if (objectivesText != null)
             objectivesText.text = TutorialRewardBridge.NeedsFirstEchoUpgrade
                 ? "Open Upgrades and buy Echo Slot II for 3 Memory Points."
-                : TutorialRewardBridge.TutorialCompleted ? postTutorialObjectives : objectives;
+                : TutorialRewardBridge.TutorialCompleted ? customerObjective ?? postTutorialObjectives : objectives;
         if (minigameEntrance != null)
             minigameEntrance.SetActive(TutorialRewardBridge.TutorialCompleted && !TutorialRewardBridge.NeedsFirstEchoUpgrade);
         if (coinsText != null)
@@ -244,23 +254,32 @@ public class ShopUIController : MonoBehaviour
 
     public bool TryEnterMemoryWorld()
     {
-        if (!CanEnterTutorialMemoryWorld) return false;
-        if (!Application.CanStreamedLevelBeLoaded(memoryWorldSceneName))
+        return CanEnterTutorialMemoryWorld && TryEnterMemoryWorld(memoryWorldSceneName);
+    }
+
+    internal bool TryEnterCustomer01MemoryWorld()
+    {
+        return !IsShopInputBlocked && TryEnterMemoryWorld("Customer01");
+    }
+
+    private bool TryEnterMemoryWorld(string sceneName)
+    {
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
-            Debug.LogError("Add the Memory World to the scene build list: " + memoryWorldSceneName, this);
+            Debug.LogError("Add the Memory World to the scene build list: " + sceneName, this);
             return false;
         }
         sceneLoading = true;
         PlayerPrefs.Save();
-        StartCoroutine(WakeMachineAndEnter());
+        StartCoroutine(WakeMachineAndEnter(sceneName));
         return true;
     }
 
-    private IEnumerator WakeMachineAndEnter()
+    private IEnumerator WakeMachineAndEnter(string sceneName)
     {
         if (machineVisual != null && machineVisual.enabled && machineVisual.gameObject.activeInHierarchy)
             yield return ShopMachineWakeEffect.Play(machineVisual);
-        MemoryWorldEntryEffect.Enter(memoryWorldSceneName, machineVisual);
+        MemoryWorldEntryEffect.Enter(sceneName, machineVisual);
     }
 
     private void OnDisable()
@@ -278,7 +297,7 @@ public class ShopUIController : MonoBehaviour
 
     public void ReturnToStartMenu()
     {
-        if (sceneLoading) return;
+        if (sceneLoading || CustomerCutsceneActive) return;
         const string menuScene = "Start Menu";
         if (!Application.CanStreamedLevelBeLoaded(menuScene))
         {

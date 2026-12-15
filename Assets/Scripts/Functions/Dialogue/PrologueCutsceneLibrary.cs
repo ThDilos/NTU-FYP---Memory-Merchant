@@ -48,5 +48,8 @@ public sealed class PrologueAction
     public string id;
     public AnimationClip clip;
     public string walkingLayer;
+    [Min(0f)] public float walkingStartTime;
+    [Tooltip("Zero keeps the walk cycle running until the action ends.")]
+    [Min(0f)] public float walkingEndTime;
     public bool interactionCue;
 }

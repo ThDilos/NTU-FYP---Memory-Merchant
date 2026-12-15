@@ -319,8 +319,12 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
             }
             else if (definition.frameCount > 1)
             {
-                bool walking = IsAnimating && action != null && action.walkingLayer == definition.name;
-                int step = walking ? Mathf.FloorToInt(actionElapsed * Mathf.Max(1f, definition.framesPerSecond)) : 0;
+                bool walking = IsAnimating && action != null && action.walkingLayer == definition.name &&
+                    actionElapsed >= action.walkingStartTime &&
+                    (action.walkingEndTime <= 0f || actionElapsed < action.walkingEndTime);
+                int step = walking
+                    ? Mathf.FloorToInt((actionElapsed - action.walkingStartTime) * Mathf.Max(1f, definition.framesPerSecond))
+                    : 0;
                 int frame = step % definition.frameCount;
                 bool resting = !walking && definition.idleTexture != null;
                 layer.image.texture = resting ? definition.idleTexture : definition.texture;

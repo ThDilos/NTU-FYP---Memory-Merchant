@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -17,16 +18,30 @@ public class ShopManualDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     private readonly UIPointerDragPosition dragPosition = new UIPointerDragPosition();
     private bool dragging;
     private int pointerId;
+    private Func<bool> canDragRing;
+    private Func<bool> enterCustomerMemory;
+
+    private bool CanDrag => canDragRing != null
+        ? canDragRing()
+        : shopUI != null && shopUI.CanEnterTutorialMemoryWorld;
 
     private void Awake() => rect = (RectTransform)transform;
+
+    internal void ConfigureRing(RectTransform surface, RectTransform dropZone,
+        Func<bool> canDrag, Func<bool> enterMemory)
+    {
+        dragSurface = surface;
+        machineDropZone = dropZone;
+        canDragRing = canDrag;
+        enterCustomerMemory = enterMemory;
+    }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         // Recover from a release outside the Game view that never delivered EndDrag.
         if (dragging && eventData.pointerId == pointerId) CancelDrag();
-        if (dragging ||
-            shopUI == null || !shopUI.CanEnterTutorialMemoryWorld || dragSurface == null || machineDropZone == null)
+        if (dragging || !CanDrag || dragSurface == null || machineDropZone == null)
             return;
         if (!dragPosition.Begin(rect, eventData)) return;
         originalPosition = rect.anchoredPosition;
@@ -39,7 +54,7 @@ public class ShopManualDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     public void OnDrag(PointerEventData eventData)
     {
         if (!dragging || eventData.pointerId != pointerId) return;
-        if (shopUI == null || shopUI.IsShopInputBlocked) { CancelDrag(); return; }
+        if (!CanDrag) { CancelDrag(); return; }
         dragPosition.Move(eventData);
         Highlight(IsOverMachine(eventData));
     }
@@ -47,13 +62,10 @@ public class ShopManualDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     public void OnEndDrag(PointerEventData eventData)
     {
         if (!dragging || eventData.pointerId != pointerId) return;
-        bool validDrop = IsOverMachine(eventData) && shopUI != null && shopUI.CanEnterTutorialMemoryWorld;
+        bool validDrop = IsOverMachine(eventData) && CanDrag;
         CancelDrag();
-        if (validDrop)
-        {
+        if (validDrop && (enterCustomerMemory?.Invoke() ?? shopUI.TryEnterMemoryWorld()))
             AudioManager.Instance?.PlayCollection();
-            shopUI.TryEnterMemoryWorld();
-        }
     }
 
     private bool IsOverMachine(PointerEventData eventData) =>
@@ -76,7 +88,7 @@ public class ShopManualDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     private void Update()
     {
-        if (dragging && (shopUI == null || !shopUI.CanEnterTutorialMemoryWorld ||
+        if (dragging && (!CanDrag ||
             (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)))
             CancelDrag();
     }

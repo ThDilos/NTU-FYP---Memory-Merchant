@@ -13,6 +13,7 @@ public static class TutorialRewardBridge
     public static bool MemoryWorldIntroSeen { get; private set; }
     public static int EchoCapacity { get; private set; } = 1;
     public static bool DualEchoReplayUnlocked { get; private set; }
+    internal static Customer01ShopStage CustomerShopStage { get; private set; }
     public static int PlayableEchoCapacity => TutorialCompleted && !IsArchiveReplay ? EchoCapacity : 1;
     // Owning Slot II completes the shop lesson, including after loading a save.
     public static bool NeedsFirstEchoUpgrade => TutorialCompleted && !IsArchiveReplay && EchoCapacity < 2;
@@ -27,6 +28,7 @@ public static class TutorialRewardBridge
         IsArchiveReplay = false; returnToArchives = false;
         MemoryWorldIntroSeen = false;
         EchoCapacity = 1; DualEchoReplayUnlocked = false; items = new int[4];
+        CustomerShopStage = Customer01ShopStage.ReadyToOpen;
         activePuzzleRound = 0;
     }
     public static void BeginNewGame()
@@ -45,6 +47,7 @@ public static class TutorialRewardBridge
         Coins = record.coins;
         EchoCapacity = record.echoCapacity;
         DualEchoReplayUnlocked = record.dualEchoReplay;
+        CustomerShopStage = record.customer01ShopStage;
         items = (int[])record.items.Clone();
         activePuzzleRound = 0;
         IsArchiveReplay = false; returnToArchives = false;
@@ -88,8 +91,18 @@ public static class TutorialRewardBridge
         TutorialProgressSave.Save(new TutorialProgressSave.Record
         {
             memoryPoints = MemoryPoints, coins = Coins, echoCapacity = EchoCapacity,
-            dualEchoReplay = DualEchoReplayUnlocked, items = (int[])items.Clone()
+            dualEchoReplay = DualEchoReplayUnlocked, items = (int[])items.Clone(),
+            customer01ShopStage = CustomerShopStage
         });
+    }
+
+    internal static void AdvanceCustomerShop(Customer01ShopStage next)
+    {
+        if (!TutorialCompleted || IsArchiveReplay || NeedsFirstEchoUpgrade ||
+            (int)next != (int)CustomerShopStage + 1 || next > Customer01ShopStage.RingReady) return;
+        CustomerShopStage = next;
+        SaveProgress();
+        Changed?.Invoke();
     }
 
     public static int OwnedQuantity(ShopProduct product)

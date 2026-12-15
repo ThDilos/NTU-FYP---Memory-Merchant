@@ -87,7 +87,8 @@ public class AudioManager : MonoBehaviour
         if (!mapped)
         {
             string name = scene.name;
-            PlayBackgroundMusic(name.IndexOf("MemoryWorld", StringComparison.OrdinalIgnoreCase) >= 0 ? "music_memory" :
+            bool customerMemory = name == "Customer01" || name.StartsWith("Customer01_", StringComparison.Ordinal);
+            PlayBackgroundMusic(customerMemory || name.IndexOf("MemoryWorld", StringComparison.OrdinalIgnoreCase) >= 0 ? "music_memory" :
                 name.IndexOf("Minigame", StringComparison.OrdinalIgnoreCase) >= 0 ? "music_puzzle" : "music_shop");
         }
         ScanScene();
