@@ -134,6 +134,10 @@ Any Collider that can be interacted with `Interactor.cs`
 #### TutorialUIController.cs
 #### TutorialVisualStateController.cs
 
+### Level Specific\Customer 0
+#### Customer01BarricadePreview.cs
+A simple (temporary) script that allows a "barricade" bar to be lifted when player controller is near the collider. Allowing accessing to the next specified scene.
+
 ## Player
 #### Interactor.cs
 Handle player's interaction to object within Memory World.
