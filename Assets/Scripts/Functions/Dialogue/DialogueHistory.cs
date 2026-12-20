@@ -156,7 +156,7 @@ public sealed class DialogueHistory : DialoguePresenterBase
         suspendedShopControls.Clear();
         foreach (ShopUIController shop in Object.FindObjectsByType<ShopUIController>(FindObjectsInactive.Exclude))
             if (shop.enabled) { suspendedShopControls.Add(shop); shop.enabled = false; }
-        pause.Capture(null, pauseTime: true, suspendDialogueInput: true);
+        pause.Capture(pauseTime: true, suspendDialogueInput: true);
         IsOpen = AnyOpen = true;
         overlay.SetActive(true);
         Canvas.ForceUpdateCanvases();

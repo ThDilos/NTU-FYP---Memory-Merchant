@@ -21,9 +21,10 @@ public class ManualUIController : MonoBehaviour
     [SerializeField] private Image bookBackground;
     [SerializeField] private Sprite reconstructionSpread;
 
+/*
     [Header("Gameplay input (only the Player map is suspended)")]
     [SerializeField] private InputActionAsset[] gameplayInputAssets;
-
+*/
     private readonly GameplayInputPause pause = new GameplayInputPause();
     private static readonly Vector2 BookSize = new Vector2(1400, 900);
     private static readonly Color Ink = new Color(0.23f, 0.14f, 0.08f);
@@ -296,7 +297,7 @@ public class ManualUIController : MonoBehaviour
         fittingBook = false;
     }
 
-    private void SuspendGameplay() => pause.Capture(gameplayInputAssets);
+    private void SuspendGameplay() => pause.Capture(/*gameplayInputAssets*/);
     private void OnDisable()
     {
         pause.Restore();

@@ -13,7 +13,7 @@ public class TutorialMemoryCompletionController : MonoBehaviour
     [SerializeField] private TutorialMemoryState state;
     [SerializeField] private DialogueRunner dialogueRunner;
     [SerializeField] private TutorialUIController tutorialUI;
-    [SerializeField] private InputActionAsset[] gameplayInputAssets;
+    //[SerializeField] private InputActionAsset[] gameplayInputAssets;
     [SerializeField] private string motherNode = "Tutorial_Mother_Message";
     [Header("First visit instructions (editable Yarn node)")]
     [SerializeField] private string openingNode = "Tutorial_Memory_Introduction";
@@ -228,7 +228,7 @@ public class TutorialMemoryCompletionController : MonoBehaviour
             tutorialUI.CloseAllPanels(); tutorialUI.ExternalInputBlocked = true;
         }
         // Yarn keeps its own input and animation time; only world input/components are suspended.
-        inputLock.Capture(gameplayInputAssets, pauseTime: false, suspendDialogueInput: false);
+        inputLock.Capture(/*gameplayInputAssets, */pauseTime: false, suspendDialogueInput: false);
         dialogueBlocker.SetActive(true);
     }
     private async void RunMotherMessage()

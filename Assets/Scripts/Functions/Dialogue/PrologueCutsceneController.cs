@@ -623,7 +623,7 @@ public sealed class PrologueCutsceneController : DialoguePresenterBase
             Suspend(canvas);
             foreach (GraphicRaycaster raycaster in canvas.GetComponents<GraphicRaycaster>()) Suspend(raycaster);
         }
-        gameplayPause.Capture(null, pauseTime: false, suspendDialogueInput: false);
+        gameplayPause.Capture(pauseTime: false, suspendDialogueInput: false);
     }
 
     private void PositionHeaderControls()

@@ -151,7 +151,7 @@ public class ShopUIController : MonoBehaviour
         if (!TutorialRewardBridge.TutorialCompleted || sceneLoading || CustomerCutsceneActive || upgradesPanel == null || upgradesPanel.activeSelf ||
             (dialogueRunner != null && dialogueRunner.IsDialogueRunning)) return;
         ClosePanels();
-        upgradesPause.Capture(null);
+        upgradesPause.Capture();
         upgradesPanel.transform.SetAsLastSibling();
         upgradesPanel.SetActive(true);
     }

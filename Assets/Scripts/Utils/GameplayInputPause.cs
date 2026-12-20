@@ -11,18 +11,25 @@ public sealed class GameplayInputPause
     private float timeScale;
     private GameController controller;
     private bool paused;
-    public void Capture(InputActionAsset[] assets, bool pauseTime = true, bool suspendDialogueInput = true)
+
+    public void Capture(InputActionAsset[] assets = null, bool pauseTime = true, bool suspendDialogueInput = true)
     {
         if (captured) return;
         captured = true;
         timeScale = Time.timeScale;
         controller = GameController.Instance;
         if (controller != null) { paused = controller.isPaused; controller.isPaused = true; }
+    
+        // Not sure why InputActionAssets are passed here?
+        // This enables all actions but why?
+        /*
         if (assets != null) foreach (InputActionAsset asset in assets)
         {
-            InputActionMap map = asset != null ? asset.FindActionMap("Player", false) : null;
+            InputActionMap map = asset != null ? asset.FindActionMap("MemoryWorld", false) : null;
             if (map != null) foreach (InputAction action in map.actions) actions[action] = action.enabled;
         }
+        */
+
         Suspend<PlayerController>(); Suspend<Interactor>(); Suspend<TutorialVisualStateController>();
         if (!pauseTime)
         {

@@ -10,7 +10,7 @@ public class MemoryWorldSettingsController : MonoBehaviour
     [SerializeField] private Slider masterVolumeSlider;
     [SerializeField] private TMP_Text masterVolumeValue;
     [SerializeField] private Toggle fullscreenToggle;
-    [SerializeField] private InputActionAsset[] gameplayInputAssets;
+    //[SerializeField] private InputActionAsset[] gameplayInputAssets;
     private readonly GameplayInputPause pause = new GameplayInputPause();
     private bool loading;
     private const string VolumeKey = "MemoryMerchant.MasterVolume";
@@ -20,7 +20,7 @@ public class MemoryWorldSettingsController : MonoBehaviour
         AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 1f));
         if (PlayerPrefs.HasKey(FullscreenKey)) Screen.fullScreen = PlayerPrefs.GetInt(FullscreenKey) != 0;
     }
-    private void OnEnable() { pause.Capture(gameplayInputAssets); ApplySavedPreferences(); Refresh(); }
+    private void OnEnable() { pause.Capture(/*gameplayInputAssets*/); ApplySavedPreferences(); Refresh(); }
     private void OnDisable() { PlayerPrefs.Save(); pause.Restore(); }
     private void Refresh()
     {
