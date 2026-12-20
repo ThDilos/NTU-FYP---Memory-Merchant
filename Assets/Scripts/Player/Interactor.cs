@@ -4,11 +4,6 @@ using UnityEngine.InputSystem;
 
 public class Interactor : MonoBehaviour
 {
-    [Header("Put in Input System that contains interaction key")]
-    [SerializeField] private InputActionAsset inputActionAsset;
-    [SerializeField] private string inputActionMapName = "Player";
-    [SerializeField] private string inputActionName = "Interact";
-
     [Header("Interaction Marker")]
     [Tooltip("The marker that floats above interactible object")]
     [SerializeField] private bool disableMarker = false;
@@ -25,21 +20,24 @@ public class Interactor : MonoBehaviour
     [SerializeField] private LayerMask interactibleLayerMask;
 
     // Runtime vars
+    private PlayerInputSystem playerInputSystem;
     private InputAction interact;
 
     void OnEnable()
     {
-        interact?.Enable();
+        playerInputSystem.MemoryWorld.Enable();
     }
 
     void OnDisable()
     {
-        interact?.Disable();
+        playerInputSystem.MemoryWorld.Disable();
         if (marker != null) marker.SetActive(false);
     }
 
     void Awake()
     {
+        playerInputSystem = new PlayerInputSystem();
+        interact = playerInputSystem.MemoryWorld.Interact;
         if (markerText != null) markerText.raycastTarget = false;
         if (marker != null)
         {
@@ -50,15 +48,6 @@ public class Interactor : MonoBehaviour
                 markerCanvas.sortingOrder = markerSortingOrder;
             }
         }
-
-        if (inputActionAsset == null )
-        {
-            Debug.LogError("[Interactor] InputActionAsset is not set.");
-            return;
-        }
-
-        InputActionMap map = inputActionAsset.FindActionMap(inputActionMapName);
-        interact = map.FindAction(inputActionName);
     }
 
     void Update()

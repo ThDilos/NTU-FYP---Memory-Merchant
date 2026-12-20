@@ -1469,14 +1469,18 @@ PrefabInstance:
     - target: {fileID: 4947600858992874296, guid: 42b8df0992c93764f8560311d730c744, type: 3}
       propertyPath: inputActions
       value: 
-      objectReference: {fileID: -944628639613478452, guid: 3e19bc320d87f714caafa6df40a8c898, type: 3}
+      objectReference: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
     - target: {fileID: 5490805086686933587, guid: 42b8df0992c93764f8560311d730c744, type: 3}
       propertyPath: inputActionAsset
       value: 
-      objectReference: {fileID: -944628639613478452, guid: 3e19bc320d87f714caafa6df40a8c898, type: 3}
+      objectReference: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
     - target: {fileID: 5490805086686933587, guid: 42b8df0992c93764f8560311d730c744, type: 3}
       propertyPath: interactionRange
       value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5490805086686933587, guid: 42b8df0992c93764f8560311d730c744, type: 3}
+      propertyPath: inputActionMapName
+      value: MemoryWorld
       objectReference: {fileID: 0}
     - target: {fileID: 5490805086686933587, guid: 42b8df0992c93764f8560311d730c744, type: 3}
       propertyPath: interactibleLayerMask.m_Bits
@@ -1596,7 +1600,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9dd2f60bf955194faa188e850d5508c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &1074214985 stripped
 GameObject:
@@ -1620,7 +1624,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -1635,7 +1639,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc305253a96442b592d307b09c43883d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpriteAnimation
   player: {fileID: 1074214984}
   animator: {fileID: 1074214986}
@@ -1733,26 +1737,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9002018001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1078781901}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9659db1e39943a3af0dbe67a2d8d83c, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::MemoryWorldAmbientFog
-  mapRenderer: {fileID: 1078781902}
-  fogColour: {r: 0.76, g: 0.8, b: 0.77, a: 1}
-  opacity: 0.48
-  innerFeather: 0.35
-  outerReach: 1.6
-  pixelSize: 0.025
-  driftSpeed: 0.025
-  sortingOrder: 8
 --- !u!1 &1175832102
 GameObject:
   m_ObjectHideFlags: 0
@@ -1964,25 +1948,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &9002018002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1274875738}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 680dcdfbc66e40cd89aa76f93d936465, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::MemoryWorldHUDGuidance
-  settingsButton: {fileID: 527517424}
-  manualButton: {fileID: 981505108}
-  objectivePanel: {fileID: 8201000010}
-  objectiveText: {fileID: 8201000110}
-  player: {fileID: 1074214984}
-  tutorialUI: {fileID: 1234489787}
-  dialogueRunner: {fileID: 1865578382}
 --- !u!114 &1274875739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2540,6 +2505,9 @@ MonoBehaviour:
   smoothTime: 0.2
   playerFollowSmoothTime: 0.12
   offset: {x: 0, y: 0}
+  framingBackground: {fileID: 0}
+  fillFramingWidth: 0
+  verticalCropAlignment: 0.5
   paintedMapBounds:
     serializedVersion: 2
     x: -2.94
@@ -3089,8 +3057,6 @@ MonoBehaviour:
   bookLayout: {fileID: 4001000211}
   bookBackground: {fileID: 4001000223}
   reconstructionSpread: {fileID: 21300000, guid: 6047e5226a9f41f4a57b000ec4010011, type: 3}
-  gameplayInputAssets:
-  - {fileID: -944628639613478452, guid: 3e19bc320d87f714caafa6df40a8c898, type: 3}
 --- !u!1 &4001000210
 GameObject:
   m_ObjectHideFlags: 0
@@ -8253,8 +8219,6 @@ MonoBehaviour:
   masterVolumeSlider: {fileID: 8101000100}
   masterVolumeValue: {fileID: 8101000140}
   fullscreenToggle: {fileID: 8101000170}
-  gameplayInputAssets:
-  - {fileID: -944628639613478452, guid: 3e19bc320d87f714caafa6df40a8c898, type: 3}
 --- !u!1 &8101000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -12934,6 +12898,45 @@ MonoBehaviour:
     nodeName: FogLocked
   - stateName: Unlocked
     nodeName: FogClear
+--- !u!114 &9002018001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078781901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9659db1e39943a3af0dbe67a2d8d83c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryWorldAmbientFog
+  mapRenderer: {fileID: 1078781902}
+  fogColour: {r: 0.76, g: 0.8, b: 0.77, a: 1}
+  opacity: 0.48
+  innerFeather: 0.35
+  outerReach: 1.6
+  pixelSize: 0.025
+  driftSpeed: 0.025
+  sortingOrder: 8
+--- !u!114 &9002018002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1274875738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 680dcdfbc66e40cd89aa76f93d936465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryWorldHUDGuidance
+  settingsButton: {fileID: 527517424}
+  manualButton: {fileID: 981505108}
+  objectivePanel: {fileID: 8201000010}
+  objectiveText: {fileID: 8201000110}
+  player: {fileID: 1074214984}
+  tutorialUI: {fileID: 1234489787}
+  dialogueRunner: {fileID: 1865578382}
 --- !u!1 &9203000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -13076,8 +13079,6 @@ MonoBehaviour:
   state: {fileID: 7000000006}
   dialogueRunner: {fileID: 1865578382}
   tutorialUI: {fileID: 1234489787}
-  gameplayInputAssets:
-  - {fileID: -944628639613478452, guid: 3e19bc320d87f714caafa6df40a8c898, type: 3}
   motherNode: Tutorial_Mother_Message
   openingNode: Tutorial_Memory_Introduction
   dialogueBlocker: {fileID: 9204000010}

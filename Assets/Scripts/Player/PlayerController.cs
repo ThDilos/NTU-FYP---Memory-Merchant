@@ -4,15 +4,12 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
 {
-    
-    [Header("Input System")]
-    [SerializeField] private InputActionAsset inputActions;
-
     [Header("Movement")]
     [SerializeField, Min(0f)] private float walkSpeed = 4f;
     [SerializeField, Min(0f)] private float runSpeed = 7f;
 
     // Runtime vars
+    private PlayerInputSystem playerInputSystem;
     private InputAction movementActionInput;
     private InputAction runningActionInput;
     private Rigidbody2D rb;
@@ -22,8 +19,7 @@ public class PlayerController : MonoBehaviour
     // Set up actions
     void OnEnable()
     {
-        movementActionInput.Enable();
-        runningActionInput.Enable();
+        playerInputSystem.MemoryWorld.Enable();
     }
 
     void OnDisable()
@@ -31,15 +27,15 @@ public class PlayerController : MonoBehaviour
         MovementInput = Vector2.zero;
         IsRunning = false;
         if (rb != null) rb.linearVelocity = Vector2.zero;
-        movementActionInput.Disable();
-        runningActionInput.Disable();
+        playerInputSystem.MemoryWorld.Disable();
     }
 
     void Awake()
     {
-        InputActionMap inputActionMap = inputActions.FindActionMap("Player");
-        movementActionInput = inputActionMap.FindAction("Move");
-        runningActionInput = inputActionMap.FindAction("Sprint");
+        playerInputSystem = new PlayerInputSystem();
+        movementActionInput = playerInputSystem.MemoryWorld.Move;
+        runningActionInput = playerInputSystem.MemoryWorld.Sprint;
+
         rb = GetComponent<Rigidbody2D>();
         if (GetComponent<PlayerFootstepAudio>() == null) gameObject.AddComponent<PlayerFootstepAudio>();
     }
