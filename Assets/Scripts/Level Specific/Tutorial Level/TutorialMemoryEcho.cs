@@ -16,6 +16,16 @@ public class TutorialMemoryEcho : MemoryEcho
     [SerializeField] private Vector2 previewOffset = new Vector2(-0.14f, -0.33f);
     [SerializeField] private float previewDuration = 0.3f;
     [SerializeField] private float captureHoldDuration = 0.4f;
+
+    private PlayerInputSystem playerInputSystem;
+    private InputAction interactKey;
+    void Awake()
+    {
+        playerInputSystem = new PlayerInputSystem();
+        interactKey = playerInputSystem.MemoryWorld.Interact;
+    }
+    void OnEnable() => interactKey.Enable();
+
     private readonly KeyEchoSequence sequence = new KeyEchoSequence();
     private EchoReplayVisual preview;
     private Coroutine animationRoutine;
@@ -47,7 +57,7 @@ public class TutorialMemoryEcho : MemoryEcho
     {
         base.Update();
         if (sequence.Current == KeyEchoSequence.Phase.Captured && !IsStored && animationRoutine == null) sequence.Reset();
-        bool held = Keyboard.current != null && Keyboard.current.eKey.isPressed;
+        bool held = interactKey.IsPressed();
         if (!held) { waitForRelease = false; heldTime = 0f; }
         Collider2D area = GetComponent<Collider2D>();
         bool near = player != null && Vector2.Distance(player.transform.position, area.ClosestPoint(player.transform.position)) <= 0.2f;
@@ -80,7 +90,7 @@ public class TutorialMemoryEcho : MemoryEcho
         if (preview.HasPoses) yield return preview.Hold(1f, () => Blocked);
         hasAnimatedReveal = true;
         sequence.FinishPreview();
-        waitForRelease = Keyboard.current != null && Keyboard.current.eKey.isPressed;
+        waitForRelease = interactKey.IsPressed();
         animationRoutine = null;
     }
     public override void OnCollect()
@@ -110,5 +120,7 @@ public class TutorialMemoryEcho : MemoryEcho
         base.OnDisable();
         if (animationRoutine != null || sequence.Current == KeyEchoSequence.Phase.Playing) ResetPreview();
         else if (preview != null) preview.ResetVisual();
+
+        interactKey.Disable();
     }
 }

@@ -51,6 +51,11 @@ public class ShopUIController : MonoBehaviour
     private const string VolumeKey = "MemoryMerchant.MasterVolume";
     private const string FullscreenKey = "MemoryMerchant.Fullscreen";
 
+    private PlayerInputSystem playerInputSystem;
+    private InputAction escapeKey;
+    private InputAction toggleManualKey;
+    private InputAction toggleSettingsKey;
+
     private void Awake()
     {
         dialogueRunner = FindAnyObjectByType<DialogueRunner>();
@@ -75,7 +80,15 @@ public class ShopUIController : MonoBehaviour
             Screen.fullScreen = PlayerPrefs.GetInt(FullscreenKey) != 0;
         RefreshSettings();
         RefreshHUD();
+
+        // Set Up UI Control
+        playerInputSystem = new PlayerInputSystem();
+        escapeKey = playerInputSystem.UI.Cancel;
+        toggleManualKey = playerInputSystem.UI.ToggleManual;
+        toggleSettingsKey = playerInputSystem.UI.SettingMenu;
     }
+
+
 
     private void ConfigureIconButton(string name, float x)
     {
@@ -112,14 +125,13 @@ public class ShopUIController : MonoBehaviour
 
     private void Update()
     {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || sceneLoading || CustomerCutsceneActive)
+        if (sceneLoading || CustomerCutsceneActive)
             return;
-        if (keyboard.escapeKey.wasPressedThisFrame)
+        if (escapeKey.WasPerformedThisFrame())
             ClosePanels();
-        else if (keyboard.qKey.wasPressedThisFrame)
+        else if (toggleSettingsKey.WasPerformedThisFrame())
             ToggleSettings();
-        else if (keyboard.rKey.wasPressedThisFrame)
+        else if (toggleManualKey.WasPerformedThisFrame())
             ToggleManual();
     }
 
@@ -287,12 +299,16 @@ public class ShopUIController : MonoBehaviour
         TutorialRewardBridge.Changed -= RefreshHUD;
         CloseUpgrades();
         PlayerPrefs.Save();
+
+        playerInputSystem.UI.Disable();
     }
 
     private void OnEnable()
     {
         TutorialRewardBridge.Changed += RefreshHUD;
         RefreshHUD();
+
+        playerInputSystem.UI.Enable();
     }
 
     public void ReturnToStartMenu()

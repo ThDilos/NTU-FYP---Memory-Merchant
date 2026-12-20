@@ -53,6 +53,20 @@ public sealed class DialogueHistory : DialoguePresenterBase
         AnyOpen = false;
     }
 
+    private PlayerInputSystem playerInputSystem;
+    private InputAction historyKey;
+    private InputAction returnKey;
+
+    void Awake()
+    {
+        playerInputSystem = new PlayerInputSystem();
+        historyKey = playerInputSystem.Dialogue.History;
+        returnKey = playerInputSystem.Dialogue.Cancel;
+    }
+
+    // Enable dialog input
+    void OnEnable() => playerInputSystem.Dialogue.Enable();
+
     public static void ClearSession() => entries.Clear();
 
     public void Configure(DialogueRunner dialogueRunner, LinePresenter presenter)
@@ -112,13 +126,11 @@ public sealed class DialogueHistory : DialoguePresenterBase
 
     private void Update()
     {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
         if (IsOpen)
         {
-            if (keyboard.hKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame) Close();
+            if (historyKey.WasPerformedThisFrame() || returnKey.WasPerformedThisFrame()) Close();
         }
-        else if (!AnyOpen && keyboard.hKey.wasPressedThisFrame &&
+        else if (!AnyOpen && historyKey.WasPerformedThisFrame() &&
             (entries.Count > 0 || (runner != null && runner.IsDialogueRunning))) Open();
     }
 
@@ -377,7 +389,12 @@ public sealed class DialogueHistory : DialoguePresenterBase
         if (presenters.Remove(this)) runner.DialoguePresenters = presenters;
     }
 
-    private void OnDisable() => Close();
+    private void OnDisable() {
+        Close();
+        
+        // Close dialog input
+        playerInputSystem.Dialogue.Disable();
+    }
 
     private void OnDestroy()
     {

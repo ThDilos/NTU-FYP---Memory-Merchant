@@ -25,7 +25,16 @@ public class ShopManualDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
         ? canDragRing()
         : shopUI != null && shopUI.CanEnterTutorialMemoryWorld;
 
-    private void Awake() => rect = (RectTransform)transform;
+
+    private PlayerInputSystem playerInputSystem;
+    private InputAction escapeKey;
+
+    private void Awake() {
+        rect = (RectTransform)transform;
+
+        playerInputSystem = new PlayerInputSystem();
+        escapeKey = playerInputSystem.UI.Cancel;
+    }
 
     internal void ConfigureRing(RectTransform surface, RectTransform dropZone,
         Func<bool> canDrag, Func<bool> enterMemory)
@@ -89,12 +98,16 @@ public class ShopManualDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     private void Update()
     {
         if (dragging && (!CanDrag ||
-            (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)))
+            escapeKey.WasPerformedThisFrame()))
             CancelDrag();
     }
 
     private void LateUpdate() { if (dragging) dragPosition.Refresh(); }
 
-    private void OnDisable() => CancelDrag();
+    private void OnEnable() => escapeKey.Enable();
+    private void OnDisable() {
+        CancelDrag();
+        escapeKey.Disable();
+    }
     private void OnApplicationFocus(bool focused) { if (!focused) CancelDrag(); }
 }

@@ -27,6 +27,19 @@ public class TutorialLockedCabinet : MemoryEcho
     private bool holdTriggered;
     private Interactor player;
     private Collider2D interactionArea;
+
+    private PlayerInputSystem playerInputSystem;
+    private InputAction useEcho1Key;
+
+    void Awake()
+    {
+        playerInputSystem = new PlayerInputSystem();
+        useEcho1Key = playerInputSystem.MemoryWorld.UseEcho1;
+    }
+
+    // Setup echo key, base doesn't have OnEnable class so no need base.OnEnable();
+    void OnEnable() => useEcho1Key.Enable();
+
     private void Start()
     {
         player = FindAnyObjectByType<Interactor>();
@@ -44,9 +57,9 @@ public class TutorialLockedCabinet : MemoryEcho
         base.Update();
         interactionPrompt = state != null && state.EchoStored(0)
             ? "Use Key Echo: hold 1" : "Locked - capture the Key Echo first";
-        if (Keyboard.current == null || Blocked || !IsInteractable)
+        if (Blocked || !IsInteractable)
         { holdElapsed = 0f; holdTriggered = false; return; }
-        bool held = Keyboard.current.digit1Key.isPressed || Keyboard.current.numpad1Key.isPressed;
+        bool held = useEcho1Key.IsPressed();
         bool near = player != null && interactionArea != null && Vector2.Distance(player.transform.position,
             interactionArea.ClosestPoint(player.transform.position)) <= useRange;
         if (!held || !near || state == null)
@@ -130,7 +143,11 @@ public class TutorialLockedCabinet : MemoryEcho
         cabinetMotion?.Remove();
         cabinetMotion = null;
     }
-    protected override void OnDisable() { base.OnDisable(); ResetReplay(); }
+    protected override void OnDisable() { 
+        base.OnDisable(); 
+        ResetReplay(); 
+        useEcho1Key.Disable();
+        }
     // E asks Mem for guidance; only the dedicated 1 input replays the stored Echo.
     public override void Interact()
     {

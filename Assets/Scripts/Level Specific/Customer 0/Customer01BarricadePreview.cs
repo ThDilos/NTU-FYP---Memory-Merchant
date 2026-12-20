@@ -18,6 +18,18 @@ public sealed class Customer01BarricadePreview : MonoBehaviour
     private bool open;
     private bool loading;
 
+    // Not sure how permanent this script is, but assume this is using echo slot number 2.
+    private PlayerInputSystem playerInputSystem;
+    private InputAction useEcho2Key;
+
+    void Awake()
+    {
+        playerInputSystem = new PlayerInputSystem();
+        useEcho2Key = playerInputSystem.MemoryWorld.UseEcho2;
+    }
+    void OnEnable() => useEcho2Key.Enable();
+    void OnDisable() => useEcho2Key.Disable();
+
     private void Update()
     {
         if (replaying || open) return;
@@ -28,8 +40,7 @@ public sealed class Customer01BarricadePreview : MonoBehaviour
 
         // Customer 1's Echo inventory and reconstruction are still design markers in the blockout.
         // Holding slot 2 here previews the replay so the scene flow can be playtested.
-        var keyboard = Keyboard.current;
-        bool holdingSlot = keyboard != null && (keyboard.digit2Key.isPressed || keyboard.numpad2Key.isPressed);
+        bool holdingSlot = useEcho2Key.IsPressed();
         heldFor = nearby && holdingSlot ? heldFor + Time.deltaTime : 0f;
         if (heldFor >= holdDuration) StartCoroutine(PlayBarricadeLift());
     }

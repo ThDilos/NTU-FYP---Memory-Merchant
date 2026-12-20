@@ -58,6 +58,18 @@ public class DialogueBehaviour : MonoBehaviour
     public Button SpeedControl => speedButton;
     public Button HistoryControl => historyButton;
 
+    private PlayerInputSystem playerInputSystem;
+    private InputAction continueKey;
+
+    private void Awake()
+    {
+        playerInputSystem = new PlayerInputSystem();
+        continueKey = playerInputSystem.Dialogue.Continue;
+    }
+
+    private void OnEnable() { continueKey.Enable(); }
+    private void OnDisable() { continueKey.Disable(); }
+
     public void Configure(DialogueRunner runner)
     {
         dialogueRunner = runner;
@@ -191,9 +203,7 @@ public class DialogueBehaviour : MonoBehaviour
             // same Enter key used here to continue a line.
             if (usable && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
                 EventSystem.current.SetSelectedGameObject(null);
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame ||
-                keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
+            if (continueKey.WasPerformedThisFrame())
             {
                 if (choosing)
                 {

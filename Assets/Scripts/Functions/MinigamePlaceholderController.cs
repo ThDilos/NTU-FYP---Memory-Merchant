@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -64,9 +65,22 @@ public class MinigamePlaceholderController : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetPhotoSequence() => nextPhotoIndex = 0;
 
+    private PlayerInputSystem playerInputSystem;
+    private InputAction returnKey;
+
+    private void OnEnable()
+    {
+        returnKey.Enable();
+    }
+ 
     private void Awake()
     {
         if (window != null) return;
+
+        // Setup keybind for return to shop
+        playerInputSystem = new PlayerInputSystem();
+        returnKey = playerInputSystem.UI.Cancel;
+
         foreach (Transform child in transform) child.gameObject.SetActive(false);
         var backdrop = MakeImage("Puzzle_Backdrop", transform, Vector2.zero, Vector2.zero, new Color(.08f,.06f,.035f));
         backdrop.rectTransform.anchorMin = Vector2.zero;
@@ -565,7 +579,7 @@ public class MinigamePlaceholderController : MonoBehaviour
     }
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ReturnToShop();
+        if (returnKey.WasPerformedThisFrame()) ReturnToShop();
     }
     private void LateUpdate() => Fit();
     private void Fit()
@@ -576,6 +590,7 @@ public class MinigamePlaceholderController : MonoBehaviour
     }
     private void OnDisable()
     {
+        returnKey.Disable();
         ClearCompletionEffect();
         ClearBonusHighlight();
         TutorialRewardBridge.CancelPuzzleRound(rewardToken);

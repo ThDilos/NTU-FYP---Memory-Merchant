@@ -10,31 +10,48 @@ public class TutorialUIController : MonoBehaviour
     public bool handleKeyboardInput = true;
     public bool ExternalInputBlocked { get; set; }
 
+    private PlayerInputSystem playerInputSystem;
+    private InputAction escapeKey;
+    private InputAction toggleManualKey;
+    private InputAction toggleSettingsKey;
+
+    void Awake()
+    {
+        // Set Up UI Control
+        playerInputSystem = new PlayerInputSystem();
+        escapeKey = playerInputSystem.UI.Cancel;
+        toggleManualKey = playerInputSystem.UI.ToggleManual;
+        toggleSettingsKey = playerInputSystem.UI.SettingMenu;
+    }
+
     void Start()
     {
         MemoryWorldSettingsController.ApplySavedPreferences();
         CloseAllPanels();
     }
 
+    void OnEnable() => playerInputSystem.UI.Enable();
+    void OnDisable() => playerInputSystem.UI.Disable();
+
     void Update()
     {
-        if (ExternalInputBlocked || !handleKeyboardInput || Keyboard.current == null)
+        if (ExternalInputBlocked || !handleKeyboardInput)
             return;
 
         // Q = open / close Settings
-        if (Keyboard.current.qKey.wasPressedThisFrame)
+        if (toggleSettingsKey.WasPerformedThisFrame())
         {
             ToggleSettings();
         }
 
         // R = open / close Manual
-        if (Keyboard.current.rKey.wasPressedThisFrame)
+        if (toggleManualKey.WasPerformedThisFrame())
         {
             ToggleManual();
         }
 
         // ESC = close everything
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (escapeKey.WasPerformedThisFrame())
         {
             CloseAllPanels();
         }

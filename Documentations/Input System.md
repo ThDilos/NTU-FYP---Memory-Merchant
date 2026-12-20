@@ -72,3 +72,11 @@ void Update() {
 }
 
 ```
+
+Alternatively, this might be a more performance-friendly option, you can enable / disable only the used InputActions:
+```C#
+// In place of the OnEnable / OnDisable above
+void OnEnable() => runningActionInput.Enable();
+void OnDisable() => runningActionInput.Disable();
+```
+Idk how performance-impactful this is, you can just enable the entire action map if you find it troublesome to enable every used actions. (Thats why you group InputActions based on **use case**!)

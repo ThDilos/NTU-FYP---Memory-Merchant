@@ -35,6 +35,9 @@ public class StartMenuController : MonoBehaviour
     private GameObject activePanel; // Track which panel is opened in current screen
     private bool shopLoading;
 
+    private PlayerInputSystem playerInputSystem;
+    private InputAction escapeKey;
+
     private void Awake()
     {
         if (prologuePanel != null) prologuePanel.SetActive(false);
@@ -49,7 +52,12 @@ public class StartMenuController : MonoBehaviour
         if (PlayerPrefs.HasKey(FullscreenKey))
             Screen.fullScreen = PlayerPrefs.GetInt(FullscreenKey) != 0;
         SynchronizeSettingsControls();
+
+        playerInputSystem = new PlayerInputSystem();
+        escapeKey = playerInputSystem.UI.Cancel;
     }
+    void OnEnable() => escapeKey.Enable();
+
     private void Start()
     {
         if (TutorialRewardBridge.ConsumeArchiveReturn()) OpenArchives();
@@ -92,7 +100,7 @@ public class StartMenuController : MonoBehaviour
     {
         if (activePanel != null)
         {
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (escapeKey.WasPerformedThisFrame())
                 CloseActivePanel();
             return;
         }
@@ -204,6 +212,7 @@ public class StartMenuController : MonoBehaviour
     private void OnDisable()
     {
         PlayerPrefs.Save();
+        escapeKey.Disable();
     }
 
     private void OnApplicationPause(bool paused)

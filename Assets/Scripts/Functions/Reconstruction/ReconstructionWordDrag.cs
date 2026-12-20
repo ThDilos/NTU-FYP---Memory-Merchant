@@ -23,6 +23,17 @@ public class ReconstructionWordDrag : MonoBehaviour, IBeginDragHandler, IDragHan
     private int pointer;
     public bool IsDragging => dragging;
     public bool BelongsTo(TutorialManualPages owner) => board != null && board == owner;
+
+    private PlayerInputSystem playerInputSystem;
+    private InputAction cancelKey;
+
+    void Awake()
+    {
+        playerInputSystem = new PlayerInputSystem();
+        cancelKey = playerInputSystem.UI.Cancel;
+    }
+    void OnEnable() => cancelKey.Enable();
+
     public void Setup(TutorialManualPages owner, int index)
     {
         board = owner; FragmentIndex = index;
@@ -118,7 +129,7 @@ public class ReconstructionWordDrag : MonoBehaviour, IBeginDragHandler, IDragHan
     private void Update()
     {
         if (dragging && (board == null || !board.CanDrag(FragmentIndex) ||
-            (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))) CancelDrag();
+            cancelKey.WasPerformedThisFrame())) CancelDrag();
     }
     private void LateUpdate()
     {
@@ -171,6 +182,7 @@ public class ReconstructionWordDrag : MonoBehaviour, IBeginDragHandler, IDragHan
         CancelSettle();
         CancelDrag();
         if (outline != null) outline.enabled = false;
+        cancelKey.Disable();
     }
     private void OnApplicationFocus(bool focused) { if (!focused) CancelDrag(); }
 }
