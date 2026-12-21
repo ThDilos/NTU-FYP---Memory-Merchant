@@ -67,7 +67,7 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "NTU FYP - Memory Merchant.slnx",
+    "dotnet.defaultSolution": "NTU-FYP---Memory-Merchant.slnx",
     "cSpell.enableFiletypes": ["yarnspinner"],
     "cSpell.languageSettings": [
         {

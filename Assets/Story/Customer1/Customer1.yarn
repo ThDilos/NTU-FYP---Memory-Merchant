@@ -1,0 +1,93 @@
+﻿title: Customer1
+---
+<<declare $trust= 0>>
+*A few days later ...*
+*Ring ring! An old lady entered the shop. She looked around hesitantly, unsure of where she was.*
+-> Approach her
+	<<set $trust += 1>>
+	Jade: Welcome to the Memory shop! How may I help you?
+    Old Lady: Oh ... hello.
+-> Wait for her to approach
+	*After a while, she slowly approached Jade.*
+    Old lady: Erm… excuse me.
+    Jade: Hello! How may I help you?
+Old lady: Are you the owner of this shop?
+Jade: Yes, my name is Jade. We just recently reopened the Memory shop.
+Old lady: Oh ... it reopened?
+Jade: Yes, it has. Have you visited us before?
+Old lady: I... I think so. But I can't remember clearly...
+Jade: It’s okay. There's no need to rush, you can take your time.
+-> Offer her a drink 
+    <<set $trust += 1>>
+	Jade: Would you lke a glass of warm water? You can sit down and rest for a while.
+	Old Lady: Oh, thank you. 
+-> Maybe some small talk
+	Jade: The weather is rather nice today, isn't it?
+	Old lady: …
+    *She smiles faintly but seems distracted*
+
+
+Old lady: Ah, where are my manners. My name is Melati.
+Jade: Nice to meet you, Melati. 
+Melati: My daughter recently saw this shop reopened. She knew I used to come her quite often.
+Melati: I was happy when she told mw. You see I had something very important to do. 
+Melati: But now that I am here... I can't really remember...
+-> Give her some time to think
+    <<set $trust = $trust + 1>>
+    Jade: It's alright, Melati. There's no need to force yourself to remember. 
+    Jade: We can take things one step at a time.
+    *Melati takes a moment to gather her thoughts.*
+    Melati: Thank you for being so patient with me.
+-> Ask her about her previous visit
+    Jade: Do you remember your previous visits?
+    Melati: I used to bring something here. What was it again? 
+-> Ask her about your parents.
+    <<set $trust -= 1>>
+    Jade: By the way, did you know the previous owners,? They are my parents.
+	*Melati looks slightly startled*
+	Melati: Your parents? I am... not sure. I don't remember. 
+	Melati: Oh dear, where do I start again. What was I supposed to do.
+	-> Despite your disappointment, you comforted her.
+		Jade: I am sorry. We can take our time.
+
+*Melati looks down at her finger.*
+Melati: Oh. My ring.
+Jade: Did you remember something?
+Melati: I have this ring that have been with me for years.
+Melati: I know it's very important to me but I can't remember where it came from.
+Melati: I thought... maybe this shop could help me remember.
+Melati: This shop. My daughter said that I told her that it could help people with their memories.
+Melati: That's why I came here.
+*She gently turns the ring around her fingers.
+Melati: I must be getting old... 
+
+Mem: Looks like we can help.
+Jade: We can? Wait... why are you are out here.
+Mem: Don't worry. Others can't see me unless they have interacted with the memory machine. 
+Jade: Oh, right...
+Jade: Melati, maybe I can help you.
+<<if $trust > 1>>
+Melati: You can?
+Jade: We have this very special machine to explore memories.
+Melati: Really? You are able to find out where this ring came from?
+Jade: We can certainly try.
+*Melati hesitates for a while before removing the ring*
+Melati: This ring is very precious to me. I feel that there's something very important that I mustn't forget.
+Melati: Please take good care of it.
+Jade: I will try my best to hep you. You have my word.
+*Melati hands over the ring to Jade*
+<<else>>
+   Melati: I... I don't know if I should trouble you with this.
+   Jade: You are not troubling me at all. As you said, we are the memory shop.
+   Jade: We are here to help you find your memories.
+   *Melati looks at Jade, still somewhat hesitant*
+   -> Reassures her
+    Jade: I will definitely take good care of the ring. I promise.
+    *Melati looks at the ring for a while*
+    Melati: Sign.. I suppose there is nothing to lose from trying.
+    Melati: I would like to remember about this ring.
+    Melati: Please handle it with care. It is very precious to me.
+    *Melati hands over the ring to Jade*
+    Jade: I will take good care of it
+<<endif>>
+===
