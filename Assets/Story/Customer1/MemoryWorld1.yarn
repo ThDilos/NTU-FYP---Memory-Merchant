@@ -1,32 +1,40 @@
 ﻿title: MemoryWorld1
 ---
+Jade: Where are we now?
+Mem: Scanning... Looks like we are at the 1960s period in Singapore.
+Mem: Let's start exploring.
 ===
 
 title: batikPrintEntrance
 ---
-Men: Wow, these fabrics look so beautiful. Are you the one who created them?
-Lady: Err… yes. Thank you for the compliment. It is rare for someone like you, a Chinese, to be interested in these.
-Men: beautiful things are always appreciated regardless of race and culture. I loved the vibrant colours paired with the floral patterns.
-Men: Oops, I forgot to introduce myself. I am Lim Seng. What about you?
-Lady: My name is Melati,you may just call me.
-Lim Seng: I was looking around for something to give my mother back home in China.
+Man: Wow, these fabrics look so beautiful. What are they called?
+Lady: Thank you for the compliment. They are called batik, We create the patterns by drawing with hot wax on the fabric before dyeing it.
+Man: Interesting. Then, are you the one who created them?
+Lady: Err… yes. 
+Man: Oops, I forgot to introduce myself. I am Lim Seng. What about you?
+Lady: My name is Melati.
+Lim Seng: So... ermm... I was looking around for something to give my mother back home in China.
 Lim Seng: This kind of fabric is different from what is commonly found in Chinatown. I am sure my mother would be happy to receive such a beautiful gift .
-Lim Seng: May I know what it is called?
-Melati: This is called Batik, a pattern cloth created by using wax and dye. We use wax to draw the patterns and then dye the fabric.
-Melati: emm… would you like to try making one?
-Lim Seng: Me? Make one.
-Melati: I think it would make an amazing gift for your mother also.
-Lim Seng: This sounds good. Thank you.
+Lim Seng: May I purchase some of them?
+Melati: emm… would you like to try making one instead?
+Lim Seng: Me? Make one? I am not sure if I am cut out for this.
+Melati: I think a handmade batik would make an amazing gift for your mother. Also, I will guide you. 
+Lim Seng: This sounds good. I will give it a try.
 ===
 
 title: batikPrints
 ---
-Melati: Using the canting, we first get some hot wax. Be careful to not burn yourself.
-Melati: Then quickly trace over the sketches you have made on the fabrics.
-Lim Seng: This is hard to control.
-Melati: Let me help you.
-*Together they drew out the patterns*
-Melati: You will become better with more practice.
+*Lim Seng watches as Melati demonstrates the process*
+Melati: Using the canting, we first get some hot wax. 
+Melati: Be careful! the wax is hot. You wouldn't want to burn yourself.
+Melati: Then we quickly trace over the sketches you have made on the fabrics. Now try tracing.
+Lim Seng: Let's try. It looks easy.
+Lim Seng: Urgh.. This is hard to control. Why your wax looks so even and mine are blobs of wax!
+Melati: Pft.. Let me help you.
+*Melati moves closer and guides his hand.*
+Melati: Try holding it like this instead.
+Melati: There much better.
+Lim Seng: Looks like I need more practices.
 Melati: By the way. What kind of pattern are you drawing?
 Lim Seng: Oh this. This is a pattern that is common in Chinese. 
 Lim Seng: It is actually *shi di wen* (persimmon calyx), designed after the sepals of the top of the persimmon fruit.
@@ -40,7 +48,7 @@ Melati: But I love drawing flowers and vines more. It reminds me of my kampung.
 
 title: batikPrints2
 ---
-#They start talking about their families and cultural traditions.
+//They start talking about their families and cultural traditions.
 Lim Seng: Ah. When can I be as good as you.
 Melati: Come on. My mother taught me this since I was young. I am years ahead if you.
 Lim Seng: Then batik must be something very precious to you.
@@ -48,12 +56,31 @@ Melati: It is. Behind very pattern drawn, is a precious memory and a blessing.
 Lim Seng: I suppose it is similar to the Chinese patterns.
 ===
 
+title: batikPrints3
+---
+//Creating their own pattern
+Lim Seng: I have been thinking about it. Maybe we should create our own pattern.
+Lim Seng: Something that really represent us.
+Melati: Why do you think so?
+Lim Seng: I have been thinking about what you said back then. About memories and blessing.
+Lim Seng: So maybe we could do a pattern to remember how we work together these past few months.
+Lim Seng: I hope it will also be something that represent our harmonious relationship despite different races.
+Melati: Wow. That's something I didn't really think deeply about.
+Lim Seng: Ei?
+Melati: But I really enjoyed our time together.
+Melati: We should try then. Any ideas?
+Lim Seng: Well, I am thinking about incorporating designs from both our cultures...
+Lim Seng: How about the pattern back then I did for my mother? Together with vines.
+Lim Seng: The vines intersecting and giving bloom to the fruits, symbolizing harmony.
+Melati: Coming together, and blooming... I loved it.
+===
+
 title: noticeBoard 
 ---
-#(each person write location and time respectively)
+//(each person write location and time respectively)
 Be careful of hot wax
-When the sun comes down -
-Behind the workshop - 
+When the sun comes down - Lim Seng
+Behind the workshop - Melati
 Workshop timing: 10am to 7pm
 ===
 
@@ -65,6 +92,16 @@ Lim Seng: anyway, this is a gift for you.
 By the way, would you… 
 Melati: hmm
 Lim Seng: would you go out with me
+===
+
+title: disagreement
+---
+Lim Seng: Why are you angry?
+Melati: Hmph. 
+Lim Seng: If is it anything I did wrongly, I am sorry.
+Melati: Lim Seng, I think your father doesn't like me. What's even more upsetting is that you didn't really address me.
+Lim Seng: I didn't intend that. It's just we Chinese are a bit rigid. My father will need to take some time to understand.
+Melati: But that doesn't mean that I am just some accaquatince. 
 ===
 
 title: newspaper
@@ -80,6 +117,7 @@ Workshop member: I heard that they are more fights between the different races. 
 Workshop owner: Melati, I was looking for you.
 Workshop owner: I will be closing this workshop for a while until the tension cease down.
 ===
+
 title: bandage 
 ---
 Melati’s brother: Urgh..
@@ -89,7 +127,7 @@ Father: Today was supposedly a celebration for . All of a sudden, the fight star
 Brother: Some of them… blocked the roads… Luckily I managed to make it out
 Melati: we need to stop the bleeding quickly
 Father: Those Chinese, they cannot be reasoned with..
-Melati: Father… not all Chinese are like this
+Melati: Ayah... not all Chinese are like this.
 Father: Maybe that’s just an act to lower your defence. You should cut off all your relationships with any of them
 Melati: But…
 Father: You think I do not know about that Chinese man
@@ -106,7 +144,7 @@ title: diary
 
 title: letter
 ---
-Lady: Lim Seng, I think we should step away for a while and reconsider our relationship. With things going on, I really don’t know how and what we can do. We are different. Nothing’s going to work out.
+Melati: Lim Seng, I think we should step away for a while and reconsider our relationship. With things going on, I really don’t know how and what we can do. We are different. Nothing’s going to work out.
 ===
 
 title: LimSengHouse
@@ -126,19 +164,86 @@ title: medicine
 *Knock knock* 
 Melati: Why are you here? Don't you know how dangerous it is!
 Lim Seng: I know I know, I will make it quick. Just come to this place in this note
-Also, this medicine is for your brother.
-Finally, I will not give up.
+Lim Seng: Also, this medicine is for your brother.
+Lim Seng: Finally, I will not give up.
 Note: some location 10 am
 ===
 
 title: blockade
 ---
 *Curfew*
-No one is allowed to be outside from 10pm to 6pm. Anyone caught will be arrested.
+No one is allowed to be outside from 9:30pm to 6pm. Anyone caught will be arrested.
+===
+
+title: goodwillCommittee
+---
+*Melati arrives at the agreed location*
+Melati: Hello...
+Lim Seng: I am glad that you came. Follow me. I have something to show you.
+Melati: Okay...
+*The two of them made their way to the Goodwill Committee*
+Malay lady: Could someone help me carry these boxes?
+Indian man: Let me help you.
+Malay lady: Thank you.
+...
+Chinese man: Oh no, we are still short of this item.
+Malay man: I have this at home, I can bring one.
+Chinese lady: I also have, I will bring it.
+Chairperson: Thank you all for coming down to help out. I understand that it an uncertain period.
+Chairperson: It is glad that you people put away your difference and come together for the community.
+Lim Seng: You see different races still come together to work out a way for coexisting.
+Lim Seng: We are no different from each other.
+Lim Seng: So... will you still consider the possibility between us?
+Melati: ... I will need some time to think.
+===
+
+title: goodwillPackage
+---
+Chairperson: I have received reports that due to the riots, many do not dare to leave their houses.
+Chairperson: This includes going out to get necessities. Additionally, some maybe injured, hindering their activities.
+Chairperson: Hence, it is proposed to send out relief packages to aid them.
+Chairperson: We can prepare the required daily items, but how do we calm and reassure the people in such a period.
+Member A: Maybe we could get the same race to send to the same race.
+Member B: That will help, but it does not really contribute much to racial harmony.
+Member C: What else could we do?
+Lim Seng: I have an idea. What about something that is created from two different cultures?
+Member B: What could that possibly be?
+Lim Seng: I previously created a batik print together with Melati. Melati?
+Melati: Erm... yes. We created a pattern that used patterns from both our culture.
+Melati: We hoped that the pattern will symbolize unity and harmony.
+Chairperson: That sounds like a great idea. Any other suggestions?
+Member A: How about snacks from the different races also.
+...
+*While the discussions continue, Lim Seng gave Melati a thumbs up*
 ===
 
 title: radio
 ---
 Lee Kuan Yew: We are going to have a multi-racial nation in Singapore. We will set the example. This is not a Malay nation; this is not a Chinese nation; this is not an Indian nation. Everybody will have his place: equal; language, culture, religion.
 Lee Kuan Yew, 9 August 1965
+===
+
+title: ring
+---
+Lim Seng: It has been up and downs. Our relationship.
+Melati: Yes.
+...
+Lim Seng: I have been thinking the past few weeks. I don't really want to give up on you.
+Lim Seng: So Melati...
+*Lim Seng took out a small box from his pocket*
+Lim Seng: Will you let me be by our side for the rest of your life.
+Melati: ...
+Melati: At first, I was quite optimistic about our relationship, but then reality hit me quite hard in the face.
+Melati: We are from two different races, so different...
+Melati: However, we shared the same love. 
+Melati: You showed me a different scenery. So, yes, I do.
+* A few months later*
+Paster: Today we are all gather here to witness the union of an unique couple.
+Paster: They have overcome ......
+Paster: And finally, they made it here today.
+Paster: To the groom,
+Lim Seng: Yes, I will.
+Paster: The bride
+Melati: I do.
+Paster: Now I declare you both husband and wife. You may exchange the ring.
 ===
