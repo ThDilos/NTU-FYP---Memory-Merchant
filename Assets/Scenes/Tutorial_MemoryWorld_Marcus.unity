@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 32435954}
   - component: {fileID: 32435953}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Game Controller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -990,9 +990,9 @@ MonoBehaviour:
   displayName: 
   sprite: {fileID: 0}
   collectable: 0
-  visuals: {fileID: 509345990}
-  state: {fileID: 7000000006}
+  deactivateUponCollected: 1
   fragmentIndex: 0
+  state: {fileID: 7000000006}
   dialogueManager: {fileID: 1938987962}
   nodeName: FamilyPhoto
 --- !u!114 &913446120
@@ -1730,12 +1730,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1078781901}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2095332603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1175832102
 GameObject:
@@ -2155,12 +2155,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1434401411}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2095332603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1465030457
 GameObject:
@@ -2736,12 +2736,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1722483506}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2095332603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1865578382 stripped
 MonoBehaviour:
@@ -2935,6 +2935,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2050013422}
   m_CullTransparentMesh: 1
+--- !u!1 &2095332602
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2095332603}
+  m_Layer: 0
+  m_Name: Map Background
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2095332603
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2095332602}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1078781903}
+  - {fileID: 1722483508}
+  - {fileID: 1434401413}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2108357178
 GameObject:
   m_ObjectHideFlags: 0
@@ -3605,7 +3639,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b657489eb9a3da4ab02f2eed5bb5428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelInventory
-  echoSlotCount: 1
   memoryEchoes: []
   memoryFragments: []
 --- !u!114 &7000000008
@@ -3644,9 +3677,9 @@ MonoBehaviour:
   displayName: 
   sprite: {fileID: 0}
   collectable: 0
-  visuals: {fileID: 509345990}
-  state: {fileID: 7000000006}
+  deactivateUponCollected: 1
   fragmentIndex: 1
+  state: {fileID: 7000000006}
   dialogueManager: {fileID: 1938987962}
   nodeName: Recorder
 --- !u!114 &7000000102
@@ -3669,9 +3702,9 @@ MonoBehaviour:
   displayName: 
   sprite: {fileID: 0}
   collectable: 0
-  visuals: {fileID: 509345990}
-  state: {fileID: 7000000006}
+  deactivateUponCollected: 1
   fragmentIndex: 2
+  state: {fileID: 7000000006}
   dialogueManager: {fileID: 0}
   nodeName: 
 --- !u!114 &7000000200
@@ -3694,6 +3727,7 @@ MonoBehaviour:
   displayName: Cabinet Key Echo
   sprite: {fileID: 21300000, guid: f809146fb15e8504381d173219dc713c, type: 3}
   collectable: 0
+  deactivateUponCollected: 1
   echoReplay: {fileID: 0}
   state: {fileID: 7000000006}
   tutorialUI: {fileID: 1234489787}
@@ -3723,6 +3757,7 @@ MonoBehaviour:
   displayName: Cabinet unlock action
   sprite: {fileID: 21300000, guid: 4817102ebc5402b4ea930ba487928c13, type: 3}
   collectable: 0
+  deactivateUponCollected: 1
   echoReplay: {fileID: 0}
   state: {fileID: 7000000006}
   visuals: {fileID: 509345990}
@@ -15733,9 +15768,8 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1617794102}
-  - {fileID: 1078781903}
-  - {fileID: 1722483508}
-  - {fileID: 1434401413}
+  - {fileID: 2095332603}
+  - {fileID: 9002000001}
   - {fileID: 61471449}
   - {fileID: 1465030459}
   - {fileID: 797012451}
@@ -15747,7 +15781,6 @@ SceneRoots:
   - {fileID: 1234489788}
   - {fileID: 1074214981}
   - {fileID: 32435954}
-  - {fileID: 9002000001}
   - {fileID: 9203000001}
   - {fileID: 9203000011}
   - {fileID: 9204000001}

@@ -1,6 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
+/*
+    For Tutorial Memory World
+    Funcionalities:
+        3 Fragments to collect: Mother, Recorder, Study
+        Recorder fragment is locked inside a cabinet, a key echo is requried to unlock the cabinet
+        Upon Reconstruction, lift the fog at the study area
+*/
 public class TutorialVisualStateController : MonoBehaviour
 {
     [SerializeField] private TutorialMemoryState memoryState;
@@ -28,34 +35,13 @@ public class TutorialVisualStateController : MonoBehaviour
 
     public void OpenCabinet()
     {
-
         // Show the open cabinet + recorder artwork
         openCabinetWithRecorder.SetActive(true);
-
-        // Show the recorder fragment
+        // Activate the recorder fragment
         recorderFragment.SetActive(true);
 
-        // Hide the lock echo
+        // Hide the lock sprite
         lockEcho.SetActive(false);
-    }
-
-    public void CollectMotherFragment()
-    {
-        if (memoryState != null) memoryState.CollectFragment(0);
-        motherFragment.SetActive(false);
-    }
-
-    public void CollectRecorderFragment()
-    {
-        if (recorderFragment == null || !recorderFragment.activeSelf) return;
-        if (memoryState != null) memoryState.CollectFragment(1);
-        recorderFragment.SetActive(false);
-    }
-
-    public void CollectStudyFragment()
-    {
-        if (memoryState != null) memoryState.CollectFragment(2);
-        studyFragment.SetActive(false);
     }
 
     public void RestoreStudy()
@@ -63,6 +49,7 @@ public class TutorialVisualStateController : MonoBehaviour
         if (StudyRestored) return;
         StudyRestored = true;
         if (studyFog == null) return;
+
         // The Manual suspends this component's input handling, while the GameObject remains active.
         if (gameObject.activeInHierarchy)
             studyPeel = TutorialMemoryEffects.StudyPeel.Create(transform, studyFog.GetComponent<SpriteRenderer>());
@@ -76,8 +63,7 @@ public class TutorialVisualStateController : MonoBehaviour
         StopStudyPeel();
         StudyRestored = false;
         if (memoryState != null) memoryState.ResetProgress();
-        // Cabinet starts closed
-        openCabinetWithRecorder.SetActive(false);
+
 
         // Recorder fragment only appears after cabinet opens
         recorderFragment.SetActive(false);
@@ -86,7 +72,8 @@ public class TutorialVisualStateController : MonoBehaviour
         motherFragment.SetActive(true);
         studyFragment.SetActive(true);
 
-        // Lock Echo starts visible
+        // Cabinet starts closed
+        openCabinetWithRecorder.SetActive(false);
         lockEcho.SetActive(true);
 
         // Study starts covered by fog

@@ -7,17 +7,19 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private bool playOnSceneStart = false;
     [SerializeField] private string openingNodeName = "TutorialIntroduction";
 
+    // Made an instance for other scripts to use
+    public static DialogueManager Instance { get; private set; }
+    void Awake()
+    {
+        Instance = this;
+    }
+
     private void Start()
     {
         if (playOnSceneStart)
         {
             StartDialogue(openingNodeName);
         }
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     [SerializeField] private DialogueRunner dialogueRunner;
