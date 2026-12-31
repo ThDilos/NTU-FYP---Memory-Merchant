@@ -109,7 +109,7 @@ public sealed class EchoInventoryDisplay : MonoBehaviour
         {
             if (slots[i] == null) continue;
             MemoryEcho echo = inventory.GetEchoInSlot(i);
-            bool keyEcho = echo is TutorialMemoryEcho;
+            bool keyEcho = echo is MemoryEcho;
             bool cabinetOpen = keyEcho && state != null && state.CabinetUnlocked;
             string name = echo != null ? echo.DisplayName : null;
             if (echo != null && string.IsNullOrWhiteSpace(name)) name = echo.name;
@@ -122,12 +122,12 @@ public sealed class EchoInventoryDisplay : MonoBehaviour
     {
         if (Blocked || inventory == null) return;
         MemoryEcho echo = inventory.GetEchoInSlot(slotIndex);
-        if (echo == null) return;
-        // Do not call the key Echo's generic replay: cabinet range/state checks remain authoritative.
-        if (echo is TutorialMemoryEcho)
-        {
-            if (cabinet != null) cabinet.TryUseKeyEcho();
+        if (echo == null) {
+            Debug.LogError($"[EchoInventoryDisplay] There is no echo in slot {slotIndex}"); 
+            return;
         }
+        // Do not call the key Echo's generic replay: cabinet range/state checks remain authoritative.
+        if (cabinet != null) cabinet.TryUseKeyEcho();
         else echo.TriggerEchoFunction();
     }
 }

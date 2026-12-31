@@ -174,6 +174,7 @@ public class TutorialManualPages : MonoBehaviour
     }
     private void RefreshEchoSlots()
     {
+        Debug.Log(state.EchoStored(0));
         if (echoSlotLabels == null) return;
         int capacity = LevelInventory.Instance != null ? LevelInventory.Instance.EchoSlotCount : 1;
         bool hasKeyEcho = state.EchoStored(0);

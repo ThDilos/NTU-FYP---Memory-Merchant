@@ -33,7 +33,7 @@ public sealed class GameplayInputPause
         Suspend<PlayerController>(); Suspend<Interactor>(); Suspend<TutorialVisualStateController>();
         if (!pauseTime)
         {
-            Suspend<TutorialMemoryEcho>(); Suspend<TutorialLockedCabinet>(); Suspend<TutorialMemoryFragment>();
+            Suspend<MemoryEcho>(); Suspend<TutorialMemoryFragment>();
         }
         if (suspendDialogueInput) Suspend<Yarn.Unity.LineAdvancerInput.KeyCodes>();
         foreach (InputAction action in actions.Keys) action.Disable();

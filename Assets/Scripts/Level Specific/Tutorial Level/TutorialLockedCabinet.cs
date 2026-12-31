@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,7 +10,7 @@ public class TutorialLockedCabinet : MemoryEcho
     [SerializeField] private TutorialUIController tutorialUI;
     [SerializeField] private float useRange = 0.2f;
     [Header("Editable cabinet Echo replay")]
-    [SerializeField] private TutorialMemoryEcho keyEcho;
+    [SerializeField] private MemoryEcho keyEcho;
     [Tooltip("Unlock pose shown during replay, before the cabinet opens.")]
     [SerializeField] private UnityEngine.Sprite replayPlaceholderSprite;
     [Tooltip("Height of Mum's key-using pose in world units, including sprite padding.")]
@@ -55,15 +56,22 @@ public class TutorialLockedCabinet : MemoryEcho
     protected new void Update()
     {
         base.Update();
+        if (Blocked || !IsInteractable) { 
+            holdElapsed = 0f;
+            holdTriggered = false;
+            return;
+        }
         interactionPrompt = state != null && state.EchoStored(0)
             ? "Use Key Echo: hold 1" : "Locked - capture the Key Echo first";
-        if (Blocked || !IsInteractable)
-        { holdElapsed = 0f; holdTriggered = false; return; }
         bool held = useEcho1Key.IsPressed();
         bool near = player != null && interactionArea != null && Vector2.Distance(player.transform.position,
             interactionArea.ClosestPoint(player.transform.position)) <= useRange;
         if (!held || !near || state == null)
-        { holdElapsed = 0f; holdTriggered = false; return; }
+        { 
+            holdElapsed = 0f;
+            holdTriggered = false;
+            return; 
+        }
         if (!holdTriggered)
         {
             holdElapsed += Time.deltaTime;
@@ -76,7 +84,7 @@ public class TutorialLockedCabinet : MemoryEcho
             Vector2.Distance(player.transform.position,
                 interactionArea.ClosestPoint(player.transform.position)) <= useRange;
         if (state == null || visuals == null || !near || Blocked || IsOpen || replay.Playing) return;
-        if (!state.EchoStored(0))
+        if (LevelInventory.Instance.memoryEchoes.Where(echo => echo.echoIndex == 0) == null)
         {
             ExplainMissingEcho();
             return;
@@ -101,7 +109,7 @@ public class TutorialLockedCabinet : MemoryEcho
         while (Blocked) yield return null;
 
         replayRoutine = null;
-        if (!state.EchoStored(0) || !replay.Finish())
+        if (!replay.Finish())
         {
             ResetReplay();
             yield break;
@@ -147,7 +155,7 @@ public class TutorialLockedCabinet : MemoryEcho
         base.OnDisable(); 
         ResetReplay(); 
         useEcho1Key.Disable();
-        }
+    }
     // E asks Mem for guidance; only the dedicated 1 input replays the stored Echo.
     public override void Interact()
     {

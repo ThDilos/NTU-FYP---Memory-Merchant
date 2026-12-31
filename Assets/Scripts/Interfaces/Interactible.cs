@@ -35,7 +35,7 @@ public class Interactible : MonoBehaviour
             return anchor + interactionMarkerOffset;
         }
     }
-    protected void Update()
+    protected virtual void Update()
     {
         if (spawnedHighLightSFX == null)
         {

@@ -9,7 +9,7 @@ public class TutorialMemoryState : MonoBehaviour
 {
     [SerializeField] private TutorialVisualStateController visuals;
     [SerializeField] private MemoryFragment[] fragments;
-    [SerializeField] private MemoryEcho[] echoes;
+    [SerializeField] private List<MemoryEcho> echoes = new List<MemoryEcho>();
     [SerializeField] private string[] fragmentLabels = { "Mother", "used the recorder", "in the Study" };
     [SerializeField] private string[] fragmentAlertNames = { "Mother", "recorder", "Study" };
     [SerializeField] private int[] targetOrder = { 0, 1, 2 };
@@ -17,6 +17,13 @@ public class TutorialMemoryState : MonoBehaviour
     [TextArea] [SerializeField] private string[] echoDescriptions = {
         "Hold E at the cabinet key to reveal its Echo. Release E, then hold E again to capture it. Hold 1 near the locked cabinet to replay it. Removed Echoes can be captured again at the key.",
         "A reconstructed past action: the cabinet is unlocked." };
+    public static TutorialMemoryState Instance {get; private set;}
+    void Awake()
+    {
+        Instance = this;
+        Reconstruction = new SentenceReconstruction(targetOrder);
+    }
+
     public event Action Changed;
     [SerializeField] private float collectionAlertDuration = 2f;
     private readonly Queue<string> collectionAlerts = new Queue<string>();
@@ -27,7 +34,6 @@ public class TutorialMemoryState : MonoBehaviour
     public SentenceReconstruction Reconstruction { get; private set; }
     public bool StudyRestored => Reconstruction != null && Reconstruction.Complete && visuals != null && visuals.StudyRestored;
     public bool CabinetUnlocked => visuals != null && visuals.openCabinetWithRecorder != null && visuals.openCabinetWithRecorder.activeSelf;
-    private void Awake() => Reconstruction = new SentenceReconstruction(targetOrder);
     public string FragmentLabel(int i) => fragmentLabels[i];
     public string EchoName(int i) => echoNames[i];
     public string EchoDescription(int i) => echoDescriptions[i];
@@ -35,10 +41,11 @@ public class TutorialMemoryState : MonoBehaviour
     public bool HasFragment(int i) => i >= 0 && i < fragments.Length &&
         fragments[i] != null && LevelInventory.Instance != null &&
         LevelInventory.Instance.memoryFragments.Contains(fragments[i]);
-    public bool EchoDiscovered(int i) => echoes[i] != null && echoes[i].IsDiscovered;
     public bool EchoStored(int i) => echoes[i] != null && echoes[i].IsStored;
+    /*
     public string EchoStatus(int i) => echoes[i] is TutorialLockedCabinet
         ? "Replayed / cabinet unlocked" : EchoStored(i) ? "Captured / stored" : "Discovered / not stored";
+    */
     public void CollectFragment(int i)
     {
         if (!HasFragment(i) && fragments[i] != null && LevelInventory.Instance != null)
@@ -49,21 +56,18 @@ public class TutorialMemoryState : MonoBehaviour
         }
         Changed?.Invoke();
     }
-    public void CaptureEcho(int i)
+
+    public void CaptureEcho(MemoryEcho echo)
     {
-        if (!(echoes[i] is TutorialMemoryEcho key) || !key.CanCapture) return;
-        if (echoes[i] != null && !echoes[i].IsStored && LevelInventory.Instance != null)
-        {
-            LevelInventory.Instance.Collect(echoes[i]);
-            AudioManager.Instance?.PlayCollection();
-            ShowAlert("Echo collected: " + EchoName(i));
-            TryQueueGuidance("Tutorial_Key_Echo_Captured");
-        }
+        echoes.Add(echo);
+        AudioManager.Instance?.PlayCollection();
+        ShowAlert($"Echo collected: {echo.DisplayName}");
+        TryQueueGuidance("Tutorial_Key_Echo_Captured");
+        
         Changed?.Invoke();
     }
     public void DiscoverEcho(int i)
     {
-        if (echoes[i] != null) echoes[i].MarkDiscovered();
         Changed?.Invoke();
         if (i == 1 && CabinetUnlocked) TryQueueGuidance("Tutorial_Cabinet_Opened");
     }
@@ -90,7 +94,7 @@ public class TutorialMemoryState : MonoBehaviour
     {
         if (!EchoStored(0) || LevelInventory.Instance == null) return;
         LevelInventory.Instance.RemoveEcho(echoes[0]);
-        if (echoes[0] is TutorialMemoryEcho key) key.ResetPreview();
+        if (echoes[0] is MemoryEcho key) key.ResetPreview();
         Changed?.Invoke();
     }
     public void ShowAlert(string message)
@@ -153,8 +157,7 @@ public class TutorialMemoryState : MonoBehaviour
         foreach (MemoryEcho echo in echoes)
         {
             if (inventory != null) inventory.RemoveEcho(echo);
-            if (echo != null) echo.ResetDiscovery();
-            if (echo is TutorialMemoryEcho key) key.ResetPreview(resetFirstReveal: true);
+            if (echo is MemoryEcho key) key.ResetPreview(resetFirstReveal: true);
             if (echo is TutorialLockedCabinet cabinet) cabinet.ResetReplay();
         }
         Reconstruction = new SentenceReconstruction(targetOrder);
