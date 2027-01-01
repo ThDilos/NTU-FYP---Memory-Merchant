@@ -91,3 +91,97 @@ Jade: I will try my best to hep you. You have my word.
     Jade: I will take good care of it
 <<endif>>
 ===
+
+title: Customer1Ending
+---
+Mem: We're back!
+Mem: How was your first experience reconstructing someone else's memories?
+-> Unbelievable!
+    Jade: I can't believe what we just saw.
+    Jade: Their memories just unfold right before my eyes.
+-> Cool!
+    Jade: That was quite an experience.
+    Jade: I never thought memories could be reconstructed and experienced like this.
+Mem: There still plenty for you to discover.
+Mem: But first, let's return the ring to Madam Melati and tell her what we have found.
+Jade: Right. Let's go.
+*Jade finds Melati waiting at the counter*
+Jade: Melati, here is your ring. We've found something.
+*Jade returns the ring to Melati.*
+Melati: Oh, thank you so much, my dear. What have you found out?
+Jade: Well... it's quite a long story.
+-> Tell her about how they met.
+    Jade: You first met your husband at a batik workshop.
+    Jade: He was looking for a gift for his mother, and you offered to teach him how to make batik.
+    Melati: Oh... a batik workshop?
+    Jade: Yes! Both of you then even created a special pattern together, combining his persimmon design with your flowers and vines.
+    Melati: That sounds rather familiar...
+    -> Tell her about their relationship.
+        Jade: The two of you grew close over time and eventually fell in love.
+        Jade: But things weren't easy. Your families had their reservations, and the racial tensions during that period made things even more worse.
+        Melati: I see...
+        -> Tell her about their eventual reunion.
+            Jade: Despite everything, you both found hope through the Goodwill Committee.
+            Jade: Lim Seng brought you there and you saw people from different communities coming together to help one another.
+            Jade: It gave you the courage to reconsider your relationship.
+            Jade: Eventually, you got married and built a life together.
+Melati: So... this ring...
+Jade: It was given to you by your husband. A promise that he would stay by your side.
+*Melati looks down at the ring and gently runs her fingers over it.*
+Melati: A promise...
+*Just as Jade ended, the doorbell rang. An old man entered the shop*
+Old man: I am so sorry. But have you seen a Malay old lady who was wearing...
+*The old man stops as he saw Melati*
+Old man: Melati! Thank goodness you are here. I was so worried.
+Jade: Are you Mr Lim Seng?
+Old man: Yes,that's me. How did you know my name? 
+Lim Seng: Wait, ah... I see. This is the memory shop, isn't it
+Jade: Yes! You know about this place?
+Lim Seng: Of course! Melati and I used to visit here quite often.
+Lim Seng: Your parents were the ones running this shop back then, weren't they?
+Lim Seng: Now looking at you... are the previous owners' daughter?
+Jade: Yes! My name is Jade.
+Lim Seng: Thank you for looking after my wife.
+Lim Seng: I was distracted for just a moment, and when I turned around, she was nowhere to be found. I should have paid more attention.
+Melati: I am alright, Lim Seng. Don't worry.
+Lim Seng: You always says that...
+<<if $trust > 1>>
+Melati: Ah, I remember now.
+Lim Seng: What did you remember, my dear?
+*Melati looks at Jade more closely.*
+Melati: Those eyes, you have your mother's eyes.
+Jade: My mother?
+Melati: Yes. She used to help us take our photos every time, right?
+Lim Seng: Oh yes.  And there was always a little girl running around.
+Jade: A little girl? 
+Melati: You! You would sit behind the counter and draw while your parents worked.
+Melati: Sometimes, you would fall asleep while waiting for them.
+Lim Seng: Haha! I remember your father carrying you upstairs.
+Melati: And then your mother would carefully keep all your little drawings. She treasured every single one.
+Jade: I... I don't remember any of that.
+Melati: That's alright, my dear. I'm glad I could share it with you.
+Lim Seng: Your mother also used to tell us about you.
+Melati: She once told me that she didn't mind whether you eventually took over the shop. She just wanted you to be happy and find something you loved.
+Lim Seng: Looks like you've found your way back here after all.
+Jade: I see...
+<<else>>
+Lim Seng: By the way, this shop brings back memories.
+Lim Seng: We used to come here quite often to have our photographs taken.
+Lim Seng: Your mother was always so kind to us. She never minded helping us take another photograph when we weren't satisfied with the first one.
+Melati: Yes, she was very patient with us.
+Jade: Really? Did remember anything else?
+Lim Seng: Not much, I'm afraid. We mostly came here to have our photographs taken and occasionally chat with them.
+Jade: I see...
+<<endif>>
+Jade: Thank you for sharing with me.
+Melati: No, thank you, my dear. You helped me find something I thought I had lost.
+Lim Seng: Come, Melati. Let's head home now.
+Melati: Alright, alright.
+*Lim Seng chuckles and gently offers her his arm.*
+Lim Seng: I'll see you again, Jade. Thank you for everything.
+Jade: Take care, both of you!
+*The elderly couple slowly leave the shop.*
+Mem: Well, that was quite something, wasn't it?
+Jade: Yeah... I wonder how many more stories are waiting to be discovered.
+Mem: More than you can imagine.
+===

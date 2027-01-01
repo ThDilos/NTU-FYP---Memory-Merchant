@@ -101,6 +101,11 @@ Behind where every creation blooms. - Lim Seng.
 Workshop opening hours - 10am to 7pm
 ===
 
+title: workshopBackLocked
+---
+Mem: This area looks blocked. Maybe there are clues around.
+===
+
 title: workshopBack
 ---
 *Behind the workshop, Lim Seng waits for Melati.*
@@ -178,7 +183,17 @@ Melati: I hope so, Lim Seng
 
 title: newspaper
 ---
-We want a better future for Malays in Singapore. We need to fight for our community 
+Newspaper 1
+*A BETTER FUTURE FOR THE MALAY COMMUNITY*
+The future of Malay is in own our hands.
+Think about your family and children. 
+We need to have our voices heard in Singapore.
+Newspaper 2
+*PEACE AND UNDERSTANDING IN THE COMMUNITY*
+Following the recent tension, residents are urged to remain calm and avoid spreading unverified rumors.
+Community representatives encourage residents to instead take a look out for each other.
+A local meeting is expected to be held to discuss regarding the issues.
+In such times, it is reminded to stay united and resilient.
 ===
 
 title: workshopSchedule
@@ -198,25 +213,25 @@ Melati: I understand. I hope we'll be able to open again soon.
 title: bandage 
 ---
 *Melati hears someone stumbling into the house.*
-Melati’s brother: Urgh..
+Abang: Urgh..
 Melati: Abang! What happened?1 Why is there so much blood?
 *Melati rushes over to support him.*
 Melati: We need to stop the bleeding first.
-Brother: We… we were attacked on the way back.
+Abang: We… we were attacked on the way back.
 Melati: Attacked? who?
-Brother: I don't... know. Urgh... There were so many of them. 
-Brother: They blocked the road..., and before we knew it, a fight had broken out.
-Father: TToday was supposed to be a day of celebration. Who would have thought it would end like this?
-Brother: Luckily I managed to make it out.
-Brother: But I think I saw it was the Chinese...
+Abang: I don't... know. Urgh... There were so many of them. 
+Abang: They blocked the road..., and before we knew it, a fight had broken out.
+Ayah: Today was supposed to be a day of celebration. Who would have thought it would end like this?
+Abang: Luckily I managed to make it out.
+Abang: But I think I saw it was the Chinese...
 *Melati helps clean and bandage his wounds.*
-Father: This is getting out of hand. You can't trust people anymore.
+Ayah: This is getting out of hand. You can't trust people anymore.
 Melati: Ayah... not everyone is like this.
-Father: You still don't understand how dangerous things have become? You need to be careful about who you associate with.
+Ayah: You still don't understand how dangerous things have become? You need to be careful about who you associate with.
 Melati: But…
-Father: You think I do not know about that Chinese man.
+Ayah: You think I do not know about that Chinese man.
 Melati: Ayah.. I
-Father: I don't want you seeing him anymore.
+Ayah: I don't want you seeing him anymore.
 ===
 
 title: diary1
@@ -254,7 +269,16 @@ I wonder what will happen to us.
 
 title: letter
 ---
-Melati: Lim Seng, I think we should step away for a while and reconsider our relationship. With things going on, I really don’t know how and what we can do. We are different. Nothing’s going to work out.
+*Lim Seng, 
+I have been thinking about everything lately.
+Things are no longer the same, and don't seem to work.
+The workshop has closed, people are fighting, I am scared.
+My father knows about us and he warned me not to see you.
+Maybe my father was right that our relationship was wrong to begin with.
+We are different, but I still care about you. 
+Perhaps... we should step back for a while.
+I am so sorry.
+Melati*
 ===
 
 title: LimSengHouse
@@ -277,17 +301,29 @@ Father: I don't know, but you would not going to school anyway. For now, both of
 title: medicine
 ---
 *Knock knock* 
+*Melati opens the window just to see Lim Seng outside*
 Melati: Why are you here? Don't you know how dangerous it is!
-Lim Seng: I know I know, I will make it quick. Just come to this place in this note
-Lim Seng: Also, this medicine is for your brother.
-Lim Seng: Finally, I will not give up.
-Note: some location 10 am
+Lim Seng: I know I know, I won't stay her for long.
+*Lim Seng hands her a small package*
+Lim Seng: This medicine is for your brother. I heard that he was injured. Hope that it will help.
+Melati: You don't have to do this...
+Lim Seng: I wanted to. How is he doing?
+Melati: He's recovering. Thank you.
+*Lim Seng takes out a small note*
+Lim Seng: There is something I want to show you. Come to this place if you are willing.
+Melati: What is this place?
+Lim Seng: Come tomorrow, at 10 in the morning. I'll explain when we get there.
+Melati: Lim Seng...
+Lim Seng: I know things are difficult right now. But I don't want us to give up without trying.
+*He pauses before leaving.*
+Lim Seng: I definitely won't give up on us, Melati.
 ===
 
 title: blockade
 ---
 *Curfew*
-No one is allowed to be outside from 9:30pm to 6pm. Anyone caught will be arrested.
+All residents are required to remain indoors from 9:30 in the evening until 6:00 the following morning.
+Anyone found outside during these hours may be arrested.
 ===
 
 title: goodwillCommittee
@@ -297,68 +333,99 @@ Melati: Hello...
 Lim Seng: I am glad that you came. Follow me. I have something to show you.
 Melati: Okay...
 *The two of them made their way to the Goodwill Committee*
+Melati: What is this place?
 Malay lady: Could someone help me carry these boxes?
-Indian man: Let me help you.
-Malay lady: Thank you.
+Indian man: Here, let me help you.
+Malay lady: Thank you. They are quite heavy.
 ...
-Chinese man: Oh no, we are still short of this item.
-Malay man: I have this at home, I can bring one.
-Chinese lady: I also have, I will bring it.
-Chairperson: Thank you all for coming down to help out. I understand that it an uncertain period.
-Chairperson: It is glad that you people put away your difference and come together for the community.
-Lim Seng: You see different races still come together to work out a way for coexisting.
-Lim Seng: We are no different from each other.
-Lim Seng: So... will you still consider the possibility between us?
-Melati: ... I will need some time to think.
+Chinese man: Oh no, we are still short of a few items.
+Malay man: I have some at home, I'll see if I can bring them over.
+Chinese lady: I might have some too. Let me check.
+*Melati watches as the volunteers continue working together.*
+Chairperson: Thank you all for coming down to help out. I know in this uncertain time, many of us are worried about what is happening around us.
+Chairperson: But our neighbors still need us. We may come from different backgrounds, but we share the same streets, the same homes and the same hopes for our families.
+Chairperson: Let us continue looking out for one another.
+*The volunteers agreed and carried on with their work.*
+Melati: They are all working together..
+Lim Seng: yes. Even with everything happening now, there are still people who care for each other.
+Lim Seng: It also made me realise we don't have to be the same to understand each other. What matters the most is that we care for one another.
+Melati: ...
+Lim Seng: I know it wouldn't be easy for either of us. Our families may still have their worries, and people may not understand us.
+Lim Seng: Even you and I are anxious about our future.
+Lim Seng: But if they can work together, perhaps we can too.
+Lim Seng: Melati... so will you take the first step with me?
+Melati: I... don't know yet.
+Melati: But... maybe you are right.
+Melati: Will you wait for me?
+Lim Seng: Of course. I'll wait. 
 ===
 
 title: goodwillPackage
 ---
-Chairperson: I have received reports that due to the riots, many do not dare to leave their houses.
-Chairperson: This includes going out to get necessities. Additionally, some maybe injured, hindering their activities.
-Chairperson: Hence, it is proposed to send out relief packages to aid them.
-Chairperson: We can prepare the required daily items, but how do we calm and reassure the people in such a period.
-Member A: Maybe we could get the same race to send to the same race.
-Member B: That will help, but it does not really contribute much to racial harmony.
-Member C: What else could we do?
-Lim Seng: I have an idea. What about something that is created from two different cultures?
-Member B: What could that possibly be?
-Lim Seng: I previously created a batik print together with Melati. Melati?
-Melati: Erm... yes. We created a pattern that used patterns from both our culture.
-Melati: We hoped that the pattern will symbolize unity and harmony.
-Chairperson: That sounds like a great idea. Any other suggestions?
-Member A: How about snacks from the different races also.
+Chairperson: Thank you all for gathering. We have received reports that many residents are afraid to leave their homes.
+Chairperson: Some have also been injured, making them unable to get their daily necessities.
+Chairperson: Hence, we hope to prepare relief packages containing essential items and deliver them to those in need.
+Chairperson: We will make sure the packages reaches everyone who needs them.
+Member A: Perhaps we can arrange for volunteers to deliver them within their own communities first. It may be easier for residents to accept help from someone they know.
+Member B: That would help with the deliveries, but how do we further reassure people can trust each other?
+Chairperson: That's an important point. We don't want to just provide necessities. We also want to rebuild the trust between one another. 
+Lim Seng: I have an idea. Perhaps we can include something that represents different communities coming together.
+Member B: What do you have in mind?
+Lim Seng: I previously created a batik print together with Melati. We combines patterns from both our cultures. 
+Lim Seng: We thought maybe it could represent how different things can come together to create beautiful.
+Melati: We drew persimmons and flowers connected by vines.
+Melati: We hope that it would represent our shared memories and that bonds can grow between people, even if they come form different backgrounds.
+Member A: That sounds wonderful. We could attach a small piece of the design to each package.
+Member C: Maybe we can also include small treats contributed by different families. 
+Chairperson: I like these suggestions. Let see how we can work them out.
+Chairperson: Let us prepare these packages together. I hope they will remind everyone that there are still people looking out for them.
 ...
-*While the discussions continue, Lim Seng gave Melati a thumbs up*
+*While the discussions continue, Lim Seng gave Melati a thumbs up.*
+*Melati smiles*
 ===
 
 title: radio
 ---
-Lee Kuan Yew: We are going to have a multi-racial nation in Singapore. We will set the example. This is not a Malay nation; this is not a Chinese nation; this is not an Indian nation. Everybody will have his place: equal; language, culture, religion.
-Lee Kuan Yew, 9 August 1965
+*Radio broadcast – 9 August 1965*
+Lee Kuan Yew: We are going to have a multi-racial nation in Singapore. We will set the example.
+Lee Kuan Yew: This is not a Malay nation; this is not a Chinese nation; this is not an Indian nation.
+Lee Kuan Yew: Everybody will have his place: equal; language, culture, religion.
+*The broadcast continues as the scene fades.*
 ===
 
 title: ring
 ---
-Lim Seng: It has been up and downs. Our relationship.
-Melati: Yes.
-...
-Lim Seng: I have been thinking the past few weeks. I don't really want to give up on you.
-Lim Seng: So Melati...
+*Some time later.*
+Lim Seng: It has quite a journey, isn't it? Our relationship.
+Melati: It certainly is.
+Lim Seng: There were tomes wen I took we will never make it here.
+Melati: Same.
+Lim Seng: But I am glad we are here now.
+Melati: Lim Seng...
+Lim Seng: I know things won't always be easy. There may still be people who disagree with us.
+Lim Seng: But Melati...
 *Lim Seng took out a small box from his pocket*
 Lim Seng: Will you let me be by our side for the rest of your life.
 Melati: ...
-Melati: At first, I was quite optimistic about our relationship, but then reality hit me quite hard in the face.
-Melati: We are from two different races, so different...
-Melati: However, we shared the same love. 
-Melati: You showed me a different scenery. So, yes, I do.
-* A few months later*
-Paster: Today we are all gather here to witness the union of an unique couple.
-Paster: They have overcome ......
-Paster: And finally, they made it here today.
-Paster: To the groom,
-Lim Seng: Yes, I will.
-Paster: The bride
+Melati: At first, I was quite optimistic about our relationship.
+Melati: But then reality hit me quite hard in the face. I thought our differences meant that we can't be together.
+Melati: However, I remembered everything we've shared. Our love for batik, the stories we've told each other, and all the memories we've made.
+Melati: You showed me a that being different does't mean we can't be together. 
+Melati: So... yes. I do.
+===
+
+title: wedding
+---
+*Several months later. Family and friends gather for their wedding.*
+Pastor: Today, we are all gathered here to witness the union of two people who have chosen to build a life together.
+Pastor: Their journey was not easy. They have faced uncertainty, disagreements and challenges along the way.
+Pastor: Yet, through patience, understanding and love, they have found their way to this day.
+Pastor: May they continue to respect one another, support one another and cherish the life they will build together.
+Pastor: Lim Seng, do you take Melati to be your wife?
+Lim Seng: I do.
+Pastor: Melati, do you take Lim Seng to be your husband?
 Melati: I do.
-Paster: Now I declare you both husband and wife. You may exchange the ring.
+Pastor: I now pronounce you husband and wife. You may exchange your rings.
+*The couple exchange wedding rings.*
+*Their shared batik pattern can be seen embroidered on a small piece of cloth beside the wedding decorations.*
 ===
