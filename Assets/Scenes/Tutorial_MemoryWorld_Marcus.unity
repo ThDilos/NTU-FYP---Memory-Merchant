@@ -746,6 +746,7 @@ GameObject:
   - component: {fileID: 805395840}
   - component: {fileID: 805395839}
   - component: {fileID: 7000000200}
+  - component: {fileID: 7000000402}
   - component: {fileID: 7000000400}
   m_Layer: 6
   m_Name: Key echo
@@ -3609,7 +3610,7 @@ MonoBehaviour:
   - {fileID: 7000000101}
   - {fileID: 7000000102}
   echoes:
-  - {fileID: 7000000200}
+  - {fileID: 7000000402}
   - {fileID: 7000000201}
   fragmentLabels:
   - Mother
@@ -3714,7 +3715,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 805395838}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4afedbd99a9c45d18490b2234b100004, type: 3}
   m_Name: 
@@ -3724,11 +3725,23 @@ MonoBehaviour:
   interactionPrompt: Interact with cabinet key
   isHighlighted: 0
   highLightSFX: {fileID: 0}
+  spawnedHighLightSFX: {fileID: 0}
   displayName: Cabinet Key Echo
   sprite: {fileID: 21300000, guid: f809146fb15e8504381d173219dc713c, type: 3}
   collectable: 0
   deactivateUponCollected: 1
+  echoIndex: 0
+  canBeDirectlyCaptured: 0
   echoReplay: {fileID: 0}
+  previewSprite: {fileID: 21300000, guid: f809146fb15e8504381d173219dc713c, type: 3}
+  previewSpritePoseFolder: MumEcho/Reach
+  previewHeight: 0.8
+  previewOffset: {x: -0.14, y: -0.33}
+  previewDuration: 0.3
+  shortcutVisual: {fileID: 0}
+  preview: {fileID: 0}
+  hasAnimatedReveal: 0
+  Blocked: 0
   state: {fileID: 7000000006}
   tutorialUI: {fileID: 1234489787}
   echoIndex: 0
@@ -3737,6 +3750,21 @@ MonoBehaviour:
   previewOffset: {x: -0.14, y: -0.33}
   previewDuration: 0.3
   captureHoldDuration: 0.4
+  interactKey:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: c83df437-c6c9-4435-a211-e38dda5f4695
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  preview: {fileID: 0}
+  player: {fileID: 0}
+  heldTime: 0
+  waitForRelease: 0
+  hasAnimatedReveal: 0
 --- !u!114 &7000000201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3758,7 +3786,14 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 4817102ebc5402b4ea930ba487928c13, type: 3}
   collectable: 0
   deactivateUponCollected: 1
+  echoIndex: 0
+  canBeDirectlyCaptured: 0
   echoReplay: {fileID: 0}
+  previewSprite: {fileID: 0}
+  previewSpritePoseFolder: MumEcho/Reach
+  previewHeight: 0.8
+  previewOffset: {x: -0.14, y: -0.33}
+  previewDuration: 0.3
   state: {fileID: 7000000006}
   visuals: {fileID: 509345990}
   tutorialUI: {fileID: 1234489787}
@@ -3976,6 +4011,35 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.16, y: 0.29}
   m_EdgeRadius: 0
+--- !u!114 &7000000402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805395838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de8de02f792af7f40b3afc6480687549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryEcho
+  alwaysInteractible: 0
+  interactionMarkerOffset: {x: 0, y: -0.27}
+  interactionPrompt: Interact with cabinet key
+  isHighlighted: 0
+  highLightSFX: {fileID: 0}
+  displayName: Key Echo
+  sprite: {fileID: 21300000, guid: f809146fb15e8504381d173219dc713c, type: 3}
+  collectable: 0
+  deactivateUponCollected: 0
+  echoIndex: 0
+  canBeDirectlyCaptured: 0
+  echoReplay: {fileID: 0}
+  previewSprite: {fileID: 21300000, guid: f809146fb15e8504381d173219dc713c, type: 3}
+  previewSpritePoseFolder: MumEcho/Reach
+  previewHeight: 0.8
+  previewOffset: {x: -0.14, y: -0.33}
+  previewDuration: 0.3
 --- !u!1 &7001000340
 GameObject:
   m_ObjectHideFlags: 0

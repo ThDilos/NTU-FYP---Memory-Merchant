@@ -78,6 +78,7 @@ public class LevelInventory : MonoBehaviour
             }
             memoryEchoes.Add(echo);
             EchoInventoryChanged?.Invoke();
+            TutorialMemoryState.Instance.CaptureEcho(echo); // Require Rewrite. Too many stuff depends on it
         }
         else if (collectible is MemoryFragment fragment)
         {

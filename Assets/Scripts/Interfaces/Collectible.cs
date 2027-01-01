@@ -6,6 +6,7 @@ public class Collectible : Interactible
     [Header("Display")]
     [SerializeField] protected string displayName;
     public string DisplayName => displayName;
+    [Tooltip("Can be used as fallbacks for other scripts")]
     [SerializeField] protected Sprite sprite;
     public Sprite Sprite => sprite;
     [SerializeField] protected bool collectable;
